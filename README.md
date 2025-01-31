@@ -13,3 +13,13 @@ users.
 
 - I am interested in this project because I have always wanted to make a list of the show that I have watched.
 I think that making an application that I need myself is a way to make use of my programming ability.
+
+### User Stories
+
+##### Phase 1
+
+##### Phase 2
+
+##### Phase 3
+
+##### Phase 4
