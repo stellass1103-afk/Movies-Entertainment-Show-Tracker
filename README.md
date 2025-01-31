@@ -1,10 +1,15 @@
 # My Personal Project
 
-## A subtitle
+## Program Proposal
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+- This application will sort different movies, dramas, tv shows by genre, year released and country of origin.
+Users will be able to log the title of the movie as well as providing the above information to keep track of
+the shows they have watched or have not. Unwatched shows can be added into watchlist according to user's 
+preference. 
 
-An example of text with **bold** and *italic* fonts.  
+- People who have interest in entertainment program can used this application to keep record of what they want to
+watch or rewatch. It can also be used as a database to introduce different movies, dramas, tv shows to other
+users. 
+
+- I am interested in this project because I have always wanted to make a list of the show that I have watched.
+I think that making an application that I need myself is a way to make use of my programming ability.
