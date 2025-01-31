@@ -1,6 +1,6 @@
 # My Personal Project
 
-## Program Proposal
+### Program Proposal
 
 - This application will sort different movies, dramas, tv shows by genre, year released and country of origin.
 Users will be able to log the title of the movie as well as providing the above information to keep track of
