@@ -5,7 +5,7 @@
 - This application will sort different movies, dramas, tv shows by genre, year released and country of origin.
 Users will be able to log the title of the movie as well as providing the above information to keep track of
 the shows they have watched or have not. Unwatched shows can be added into watchlist according to user's 
-preference. 
+preference. They will also be able to rate the shows that they have watched.
 
 - People who have interest in entertainment program can used this application to keep record of what they want to
 watch or rewatch. It can also be used as a database to introduce different movies, dramas, tv shows to other
