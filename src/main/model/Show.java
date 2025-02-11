@@ -87,7 +87,7 @@ public class Show {
         this.watchStatus = false;
     }
 
-    // REQUIRES: watchStatus = true
+    // REQUIRES: show has been watched and 0 <= rating <= 10
     // MODIFIES: this
     // EFFECTS: rate the show that has been watched
     public void rate(double rating) {

@@ -25,6 +25,7 @@ public class ShowTest {
         assertEquals(0, testShow.getYear());
         assertEquals(COUNTRY, testShow.getCountry());
         assertFalse(testShow.getWatchStatus());
+        assertEquals(0, testShow.getRating());
     }
 
     @Test
@@ -53,6 +54,15 @@ public class ShowTest {
         assertFalse(testShow.getWatchStatus());
         testShow.markAsWatched();
         assertTrue(testShow.getWatchStatus());
+    }
+
+    @Test
+    void testGetRating() {
+        assertEquals(0, testShow.getRating());
+        testShow.rate(4);
+        assertEquals(4, testShow.getRating());
+        testShow.rate(5.5);
+        assertEquals(5.5,testShow.getRating());
     }
 
     @Test
@@ -99,9 +109,12 @@ public class ShowTest {
         assertFalse(testShow.getWatchStatus());
     }
 
-
-    // add, remove method in showlist
-    // main only for user interaction
-    // fields: have to think about!!!
-    // filter method in showlist
+    @Test
+    void testRate() {
+        assertEquals(0, testShow.getRating());
+        assertTrue(testShow.getWatchStatus());
+        testShow.rate(9);
+        assertEquals(9, testShow.getRating());
+        assertTrue(testShow.getWatchStatus());
+    }
 }
