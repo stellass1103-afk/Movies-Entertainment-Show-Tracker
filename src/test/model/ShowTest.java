@@ -25,7 +25,7 @@ public class ShowTest {
         assertEquals(0, testShow.getYear());
         assertEquals(COUNTRY, testShow.getCountry());
         assertFalse(testShow.getWatchStatus());
-        assertEquals(0, testShow.getRating());
+        assertEquals(0, testShow.getRating(), 0);
     }
 
     @Test
@@ -58,11 +58,11 @@ public class ShowTest {
 
     @Test
     void testGetRating() {
-        assertEquals(0, testShow.getRating());
+        assertEquals(0, testShow.getRating(), 0);
         testShow.rate(4);
-        assertEquals(4, testShow.getRating());
+        assertEquals(4, testShow.getRating(), 0);
         testShow.rate(5.5);
-        assertEquals(5.5,testShow.getRating());
+        assertEquals(5.5,testShow.getRating(), 0);
     }
 
     @Test
@@ -111,10 +111,13 @@ public class ShowTest {
 
     @Test
     void testRate() {
-        assertEquals(0, testShow.getRating());
+        testShow.markAsWatched();
+        assertEquals(0, testShow.getRating(), 0);
         assertTrue(testShow.getWatchStatus());
         testShow.rate(9);
-        assertEquals(9, testShow.getRating());
+        assertEquals(9, testShow.getRating(), 0);
         assertTrue(testShow.getWatchStatus());
+        testShow.rate(4.5);
+        assertEquals(4.5, testShow.getRating(), 0);
     }
 }

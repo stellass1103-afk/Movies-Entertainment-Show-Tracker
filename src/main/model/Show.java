@@ -48,7 +48,7 @@ public class Show {
 
     // EFFECTS: returns the user rating of the show
     public double getRating() {
-        return 0;
+        return this.rating;
     }
 
     // MODIFIES: this
@@ -91,6 +91,7 @@ public class Show {
     // MODIFIES: this
     // EFFECTS: rate the show that has been watched
     public void rate(double rating) {
-        // stub
+        this.rating = rating;
     }
+
 }
