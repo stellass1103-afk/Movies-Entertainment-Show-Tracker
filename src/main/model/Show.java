@@ -6,15 +6,19 @@ public class Show {
     private int year;
     private String country;
     private boolean watchStatus;
+    private double rating;
 
     // REQUIRES: year has to be a valid year
-    // EFFECTS: instantiates a show with given name, given genre, year released = 0, given country and unwatched
+    // EFFECTS: instantiates a show with given name, given genre, 
+    //          year released = 0, given country, unwatched
+    //          and no ratings
     public Show(String name, String genre, String country) {
         this.name = name;
         this.genre = genre;
         this.year = 0;
         this.country = country;
         this.watchStatus = false;
+        this.rating = 0;
     }
 
     // EFFECTS: returns the show;s name
@@ -40,6 +44,11 @@ public class Show {
     // EFFECTS: returns the show's watch status
     public boolean getWatchStatus() {
         return this.watchStatus;
+    }
+
+    // EFFECTS: returns the user rating of the show
+    public double getRating() {
+        return 0;
     }
 
     // MODIFIES: this
@@ -76,5 +85,12 @@ public class Show {
     // EFFECTS: sets the show watch status to be false
     public void markAsUnwatched() {
         this.watchStatus = false;
+    }
+
+    // REQUIRES: watchStatus = true
+    // MODIFIES: this
+    // EFFECTS: rate the show that has been watched
+    public void rate(double rating) {
+        // stub
     }
 }
