@@ -59,6 +59,7 @@ public class ShowTest {
     @Test
     void testGetRating() {
         assertEquals(0, testShow.getRating(), 0);
+        testShow.markAsWatched();
         testShow.rate(4);
         assertEquals(4, testShow.getRating(), 0);
         testShow.rate(5.5);
