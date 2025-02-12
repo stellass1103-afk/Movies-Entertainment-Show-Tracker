@@ -91,7 +91,9 @@ public class Show {
     // MODIFIES: this
     // EFFECTS: rate the show that has been watched
     public void rate(double rating) {
-        this.rating = rating;
+        if (getWatchStatus() == true) {
+            this.rating = rating;
+        }
     }
 
 }
