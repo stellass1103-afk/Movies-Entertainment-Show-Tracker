@@ -1,5 +1,7 @@
 package model;
 
+// A class representing a show with name, genre, year realeased, 
+// country of origin, watch status and rating
 public class Show {
     private String name;
     private String genre;
