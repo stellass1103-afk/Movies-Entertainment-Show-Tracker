@@ -2,6 +2,7 @@ package model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -9,21 +10,19 @@ import org.junit.jupiter.api.Test;
 
 public class ShowTest {
     private static final String NAME = "A";
-    private static final String GENRE = "Romance";
-    private static final String COUNTRY = "America";
     private Show testShow;
     
     @BeforeEach
     void runBefore() {
-        testShow = new Show(NAME, GENRE, COUNTRY);
+        testShow = new Show(NAME);
     }
 
     @Test
     void testConstructor() {
         assertEquals(NAME, testShow.getName());
-        assertEquals(GENRE, testShow.getGenre());
+        assertNull(testShow.getGenre());
         assertEquals(0, testShow.getYear());
-        assertEquals(COUNTRY, testShow.getCountry());
+        assertNull(testShow.getCountry());
         assertFalse(testShow.getWatchStatus());
         assertEquals(0, testShow.getRating(), 0);
     }
@@ -35,7 +34,9 @@ public class ShowTest {
 
     @Test
     void testGetGenre() {
-        assertEquals(GENRE, testShow.getGenre());   
+        assertNull(testShow.getGenre()); 
+        testShow.setGenre("Horror");
+        assertEquals("Horror", testShow.getGenre());  
     }
 
     @Test
@@ -46,7 +47,9 @@ public class ShowTest {
 
     @Test
     void testGetCountry() {
-        assertEquals(COUNTRY, testShow.getCountry());
+        assertNull(testShow.getCountry());
+        testShow.setCountry("Japan");
+        assertEquals("Japan", testShow.getCountry());
     }
 
     @Test

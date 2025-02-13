@@ -14,11 +14,11 @@ public class Show {
     // EFFECTS: instantiates a show with given name, given genre, 
     //          year released = 0, given country, unwatched
     //          and no ratings
-    public Show(String name, String genre, String country) {
+    public Show(String name) {
         this.name = name;
-        this.genre = genre;
+        this.genre = null;
         this.year = 0;
-        this.country = country;
+        this.country = null;
         this.watchStatus = false;
         this.rating = 0;
     }
