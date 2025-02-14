@@ -2,53 +2,38 @@ package model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 public class ShowTest {
-    private static final String NAME = "A";
+    private static final String NAME = "The Conjuring";
+    private static final String GENRE = "Horror";
+    private static final int YEAR = 2013;
+    private static final String COUNTRY = "United States";
     private Show testShow;
     
     @BeforeEach
     void runBefore() {
-        testShow = new Show(NAME);
+        testShow = new Show(NAME, GENRE, YEAR, COUNTRY);
     }
 
     @Test
     void testConstructor() {
         assertEquals(NAME, testShow.getName());
-        assertNull(testShow.getGenre());
-        assertEquals(0, testShow.getYear());
-        assertNull(testShow.getCountry());
+        assertEquals(GENRE, testShow.getGenre());
+        assertEquals(YEAR, testShow.getYear());
+        assertEquals(COUNTRY, testShow.getCountry());
         assertFalse(testShow.getWatchStatus());
         assertEquals(0, testShow.getRating(), 0);
     }
 
     @Test
-    void testGetName() {
+    void testGetters() {
         assertEquals(NAME, testShow.getName());
-    }
-
-    @Test
-    void testGetGenre() {
-        assertNull(testShow.getGenre()); 
-        testShow.setGenre("Horror");
-        assertEquals("Horror", testShow.getGenre());  
-    }
-
-    @Test
-    void testGetYear() {
-        testShow.setYear(2020);
+        assertEquals("Horror", testShow.getGenre()); 
         assertEquals(2020, testShow.getYear());
-    }
-
-    @Test
-    void testGetCountry() {
-        assertNull(testShow.getCountry());
-        testShow.setCountry("Japan");
         assertEquals("Japan", testShow.getCountry());
     }
 
@@ -67,30 +52,6 @@ public class ShowTest {
         assertEquals(4, testShow.getRating(), 0);
         testShow.rate(5.5);
         assertEquals(5.5,testShow.getRating(), 0);
-    }
-
-    @Test
-    void testSetName() {
-        testShow.setName("B");
-        assertEquals("B", testShow.getName());
-    }
-
-    @Test
-    void testSetGenre() {
-        testShow.setGenre("Horror");
-        assertEquals("Horror", testShow.getGenre());
-    }
-
-    @Test
-    void testSetYear() {
-        testShow.setYear(2025);
-        assertEquals(2025, testShow.getYear());
-    }
-
-    @Test
-    void testSetCountry() {
-        testShow.setCountry("Japan");
-        assertEquals("Japan", testShow.getCountry());
     }
 
     @Test
