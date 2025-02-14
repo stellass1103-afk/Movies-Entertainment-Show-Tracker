@@ -114,6 +114,12 @@ public class ShowTest {
     }
 
     @Test
+    void RateUnwatchedShow() {
+        testShow.rate(4);
+        assertEquals(0, testShow.getRating(), 0);
+    }
+
+    @Test
     void testRate() {
         testShow.markAsWatched();
         assertEquals(0, testShow.getRating(), 0);
