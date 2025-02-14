@@ -114,7 +114,7 @@ public class ShowTest {
     }
 
     @Test
-    void RateUnwatchedShow() {
+    void testRateUnwatchedShow() {
         testShow.rate(4);
         assertEquals(0, testShow.getRating(), 0);
     }
