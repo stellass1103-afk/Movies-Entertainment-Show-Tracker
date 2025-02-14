@@ -34,7 +34,8 @@ public class Account {
         }
     }
 
-    // EFFECTS: returns a list of shows that match category
+    // REQUIRES: shows.size() > 0 
+    // EFFECTS: returns a list of shows that match the given genre
     public List<Show> filterShowByGenre(String genre) {
         List<Show> filtered = new ArrayList<>();
         
@@ -47,6 +48,8 @@ public class Account {
         return filtered;
     }
 
+    // REQUIRES: shows.size() > 0 
+    // EFFECTS: returns a list of shows that match the given country
     public List<Show> filterShowByCountry(String country) {
         List<Show> filtered = new ArrayList<>();
         
@@ -59,7 +62,8 @@ public class Account {
         return filtered;
     }
 
-    // EFFECTS: returns a list of shows that match category
+    // REQUIRES: shows.size() > 0
+    // EFFECTS: returns a list of shows that match the given year
     public List<Show> filterShowByYear(int year) {
         List<Show> filtered = new ArrayList<>();
         
@@ -72,7 +76,8 @@ public class Account {
         return filtered;
     }
 
-    // EFFECTS: returns a list of shows that match category
+    // REQUIRES: shows.size() > 0
+    // EFFECTS: returns a list of shows that match the given watchStatus
     public List<Show> filterShowByWatchStatus(boolean watchStatus) {
         List<Show> filtered = new ArrayList<>();
         
