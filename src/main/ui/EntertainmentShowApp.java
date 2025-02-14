@@ -2,7 +2,6 @@ package ui;
 
 import java.util.Scanner;
 
-import model.ShowCollection;
 
 /** An application that allows user to store different 
  * entertainment shows and sort them by genre, year realeased,
@@ -10,6 +9,7 @@ import model.ShowCollection;
  * the show, they will be able to rate it.
  */
 public class EntertainmentShowApp {
+    private Scanner scanner;
 
     // EFFECTS: creates an instance of the EntertainmentShowApp console ui 
     //          application
