@@ -16,7 +16,6 @@ public class AccountTest {
     private Show s1;
     private Show s2;
     private Show s3;
-    private Show s4;
 
     @BeforeEach
     void runBefore() {
@@ -24,10 +23,9 @@ public class AccountTest {
         a2 = new Account("B");
         l1 = new ArrayList<>();
         l2 = new ArrayList<>();
-        s1 = new Show("1");
-        s2 = new Show("2");
-        s3 = new Show("3");
-        s4 = new Show("4");
+        s1 = new Show("1", "Horror", 2020, "Korea");
+        s2 = new Show("2", "Comedy", 2020, "Japan");
+        s3 = new Show("3", "Comedy", 2014, "Korea");
     }
 
     @Test
@@ -40,9 +38,9 @@ public class AccountTest {
 
     @Test
     void testGetShows() {
-        a1.addAShow("A", s1);
-        a1.addAShow("A", s2);
-        a1.addAShow("A", s3);
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
         l1.add(s1);
         l1.add(s2);
         l1.add(s3);
@@ -51,19 +49,18 @@ public class AccountTest {
 
     @Test
     void testAddAShowNotInCollection() {
-        a1.addAShow("A", s1);
-        a1.addAShow("B", s2);
-        a1.addAShow("A", s3);
+        a1.addAShow(s1);
+        a1.addAShow(s2);
         l1.add(s1);
-        l1.add(s3);
+        l1.add(s2);
         assertEquals(l1, a1.getShows());
     }
 
     @Test
     void testAddAShowAlreadyInCollection() {
-        a1.addAShow("A", s1);
-        a1.addAShow("A", s2);
-        a1.addAShow("A", s2);
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s2);
         l1.add(s1);
         l1.add(s2);
         assertEquals(l1, a1.getShows());
@@ -71,79 +68,53 @@ public class AccountTest {
 
     @Test
     void testRemoveAShowInCollection() {
-        a1.addAShow("A", s1);
-        a1.addAShow("B", s2);
-        a1.addAShow("A", s3);
-        a1.addAShow("A", s4);
-        a1.removeAShow("A", s3);
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
+        a1.removeAShow(s2);
         l1.add(s1);
-        l1.add(s4);
-        assertEquals(l1, a1.getShows());
-        a1.removeAShow("A", s2);
+        l1.add(s3);
         assertEquals(l1, a1.getShows());
     }
 
     @Test
     void testRemoveAShowNotInCollection() {
-        a1.addAShow("A", s1);
-        a1.addAShow("B", s2);
-        a1.addAShow("A", s3);
-        a1.addAShow("A", s4);
-        a1.removeAShow("A", s2);
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(s3);
         l1.add(s1);
-        l1.add(s3);
-        l1.add(s4);
+        l1.add(s2);
         assertEquals(l1, a1.getShows());
     } 
 
     @Test
-    void testRemoveAShowWrongAccount() {
-        a1.addAShow("A", s1);
-        a1.addAShow("A", s2);
-        a1.addAShow("A", s3);
-        a1.removeAShow("B", s2);
-        l1.add(s1);
-        l1.add(s2);
-        l1.add(s3);
-        assertEquals(l1, a1.getShows());  
-    }
-
-    @Test
-    void testFilterShowByYear() {
-        s1.setYear(2020);
-        s2.setYear(2015);
-        s3.setYear(2015);
-        a1.addAShow("A", s1);
-        a1.addAShow("A", s2);
-        a1.addAShow("A", s3);
-        l1.add(s2);
-        l1.add(s3);
-        assertEquals(l1, a1.filterShowByYear(2015));
-    }
-
-    @Test
     void testFilterShowByGenre() {
-        s1.setGenre("Romance");
-        s2.setGenre("Romance");
-        s3.setGenre("Comedy");
-        a1.addAShow("A", s1);
-        a1.addAShow("A", s2);
-        a1.addAShow("A", s3);
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
+        l1.add(s2);
         l1.add(s3);
         assertEquals(l1, a1.filterShowByGenre("Comedy"));
     }
 
     @Test
+    void testFilterShowByYear() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.filterShowByYear(2020));
+    }
+
+    @Test
     void testFilterShowByCountry() {
-        s1.setCountry("China");
-        s2.setCountry("Korea");
-        s3.setCountry("China");
-        a1.addAShow("A", s1);
-        a1.addAShow("A", s2);
-        a1.addAShow("A", s3);
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
         l1.add(s1);
         l1.add(s3);
-        assertEquals(l1, a1.filterShowByCountry("China"));
+        assertEquals(l1, a1.filterShowByCountry("Korea"));
     }
 
     @Test
@@ -152,9 +123,9 @@ public class AccountTest {
         
         s1.markAsWatched();;
         s2.markAsWatched();;
-        a1.addAShow("A", s1);
-        a1.addAShow("A", s2);
-        a1.addAShow("A", s3);
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
         l1.add(s1);
         l1.add(s2);
         assertEquals(l1, a1.filterShowByWatchStatus(watched));
