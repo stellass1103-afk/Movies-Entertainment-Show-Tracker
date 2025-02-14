@@ -67,27 +67,6 @@ public class AccountTest {
     }
 
     @Test
-    void testRemoveAShowInCollection() {
-        a1.addAShow(s1);
-        a1.addAShow(s2);
-        a1.addAShow(s3);
-        a1.removeAShow(s2);
-        l1.add(s1);
-        l1.add(s3);
-        assertEquals(l1, a1.getShows());
-    }
-
-    @Test
-    void testRemoveAShowNotInCollection() {
-        a1.addAShow(s1);
-        a1.addAShow(s2);
-        a1.removeAShow(s3);
-        l1.add(s1);
-        l1.add(s2);
-        assertEquals(l1, a1.getShows());
-    } 
-
-    @Test
     void testFilterShowByGenre() {
         a1.addAShow(s1);
         a1.addAShow(s2);

@@ -3,7 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-// A class represents a collection of shows
+// A class represents an user account with user id and list of shows
 public class Account {
     private String id;
     private List<Show> shows;
@@ -34,22 +34,12 @@ public class Account {
         }
     }
 
-    // REQUIRES: shows.size() > 0
-    // MODIFIES: this
-    // EFFECTS: removes a given show from user's show collection
-    //          if the show is in the collection
-    public void removeAShow(Show show) {
-        if (shows.contains(show)) {
-            shows.remove(show);
-        }
-    }
-
     // EFFECTS: returns a list of shows that match category
     public List<Show> filterShowByGenre(String genre) {
         List<Show> filtered = new ArrayList<>();
         
         for (Show s : shows) {
-            if (s.getGenre() == genre) {
+            if (s.getGenre().equals(genre)) {
                 filtered.add(s);
             }
         }
@@ -61,7 +51,7 @@ public class Account {
         List<Show> filtered = new ArrayList<>();
         
         for (Show s : shows) {
-            if (s.getCountry() == country) {
+            if (s.getCountry().equals(country)) {
                 filtered.add(s);
             }
         }
