@@ -28,8 +28,8 @@ public class Account {
     // MODIFIES: this
     // EFFECTS: adds a given show to user's show collection
     //          if the show is not in the collection
-    public void addAShow(String id, Show show) {
-        if (getId() == id && !shows.contains(show)) {
+    public void addAShow(Show show) {
+        if (!shows.contains(show)) {
             shows.add(show);
         }
     }
@@ -38,8 +38,8 @@ public class Account {
     // MODIFIES: this
     // EFFECTS: removes a given show from user's show collection
     //          if the show is in the collection
-    public void removeAShow(String id, Show show) {
-        if (getId() == id && shows.contains(show)) {
+    public void removeAShow(Show show) {
+        if (shows.contains(show)) {
             shows.remove(show);
         }
     }

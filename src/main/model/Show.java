@@ -11,14 +11,14 @@ public class Show {
     private double rating;
 
     // REQUIRES: year has to be a valid year
-    // EFFECTS: instantiates a show with given name, given genre, 
-    //          year released = 0, given country, unwatched
+    // EFFECTS: instantiates a show with given name, genre, 
+    //          year released, country, unwatched
     //          and no ratings
-    public Show(String name) {
+    public Show(String name, String genre, int year, String country) {
         this.name = name;
-        this.genre = null;
-        this.year = 0;
-        this.country = null;
+        this.genre = genre;
+        this.year = year;
+        this.country = country;
         this.watchStatus = false;
         this.rating = 0;
     }
@@ -51,30 +51,6 @@ public class Show {
     // EFFECTS: returns the user rating of the show
     public double getRating() {
         return this.rating;
-    }
-
-    // MODIFIES: this
-    // EFFECTS: sets the name of the show
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    // MODIFES: this
-    // EFFECTS: sets the genre of the show
-    public void setGenre(String genre) {
-        this.genre = genre;
-    }
-
-    // MODIFIES: this
-    // EFFECTS: sets the year of the show
-    public void setYear(int year) {
-        this.year = year;
-    }
-
-    // MODIFIES: this
-    // EFFECTS: sets the country of origin of the show
-    public void setCountry(String country) {
-        this.country = country;
     }
 
     // MODIFIES: this
