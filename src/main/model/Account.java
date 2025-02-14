@@ -4,13 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 // A class represents a collection of shows
-public class ShowCollection {
+public class Account {
     private String id;
     private List<Show> shows;
 
     // EFFECTS: instantiates a show collection with no shows
     //          and given user id
-    public ShowCollection(String id) {
+    public Account(String id) {
         this.id = id;
         shows = new ArrayList<>();
     }
