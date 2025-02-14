@@ -32,9 +32,9 @@ public class ShowTest {
     @Test
     void testGetters() {
         assertEquals(NAME, testShow.getName());
-        assertEquals("Horror", testShow.getGenre()); 
-        assertEquals(2020, testShow.getYear());
-        assertEquals("Japan", testShow.getCountry());
+        assertEquals(GENRE, testShow.getGenre()); 
+        assertEquals(YEAR, testShow.getYear());
+        assertEquals(COUNTRY, testShow.getCountry());
     }
 
     @Test
