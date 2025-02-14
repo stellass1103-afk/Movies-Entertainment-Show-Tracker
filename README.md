@@ -18,6 +18,13 @@ I think that making an application that I need myself is a way to make use of my
 
 ##### Phase 1
 
+- As a user, I want to be able to create an account for the application
+- As a user, I want to be able to add shows to my account
+- As a user, I want to be able to view all the shows added into my account
+- As a user, I want to be able to filter the shows added to my account by genre, year realeased,
+  country of origin or watch status
+- As a user, I want to be able to rate the shows that I have watched
+
 ##### Phase 2
 
 ##### Phase 3
