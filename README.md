@@ -27,6 +27,9 @@ I think that making an application that I need myself is a way to make use of my
 
 ##### Phase 2
 
+- As a user, I want to save my show collection in my account after I quit the program
+- As a user, I want to be able to reload my show collection in my account without having to create a new one
+
 ##### Phase 3
 
 ##### Phase 4
