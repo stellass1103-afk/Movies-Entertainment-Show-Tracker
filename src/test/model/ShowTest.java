@@ -2,10 +2,15 @@ package model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import exceptions.NegativeRatingException;
+import exceptions.OverLimitRatingException;
+import exceptions.RateUnwatchedShowException;
 
 public class ShowTest {
     private static final String NAME = "The Conjuring";
@@ -48,9 +53,19 @@ public class ShowTest {
     void testGetRating() {
         assertEquals(0, testShow.getRating(), 0);
         testShow.markAsWatched();
-        testShow.rate(4);
+
+        try {
+            testShow.rate(4);
+        } catch (RateUnwatchedShowException | NegativeRatingException | OverLimitRatingException e) {
+            fail("Exception caught");
+        }
         assertEquals(4, testShow.getRating(), 0);
-        testShow.rate(5.5);
+
+        try {
+            testShow.rate(5.5);
+        } catch (RateUnwatchedShowException | NegativeRatingException | OverLimitRatingException e) {
+            fail("Exception caught");
+        }
         assertEquals(5.5,testShow.getRating(), 0);
     }
 
@@ -76,19 +91,67 @@ public class ShowTest {
 
     @Test
     void testRateUnwatchedShow() {
-        testShow.rate(4);
+        try {
+            testShow.rate(4);
+            fail("RateUnwatchedShowException was not thrown");
+        } catch (RateUnwatchedShowException e) {
+            // RateUnwatchedShowException is caught
+        } catch (NegativeRatingException e) {
+            fail("NegativeRatingException caught");
+        } catch (OverLimitRatingException e) {
+            fail("OverLimitRatingException caught");
+        }
         assertEquals(0, testShow.getRating(), 0);
     }
 
     @Test
-    void testRate() {
-        testShow.markAsWatched();
+    void testRateWatchedShowExpectNegativeRatingException() {
+        try {
+            testShow.markAsWatched();
+            testShow.rate(-3.5);
+            fail("NegativeRatingException was not thrown");
+        } catch (RateUnwatchedShowException e) {
+            fail("RateUnwatchedShowException caught");
+        } catch (NegativeRatingException e) {
+            // NegativeRatingExcetion is caught
+        } catch (OverLimitRatingException e) {
+            fail("OverLimitRatingException caught");
+        }
         assertEquals(0, testShow.getRating(), 0);
-        assertTrue(testShow.getWatchStatus());
-        testShow.rate(9);
-        assertEquals(9, testShow.getRating(), 0);
-        assertTrue(testShow.getWatchStatus());
-        testShow.rate(4.5);
-        assertEquals(4.5, testShow.getRating(), 0);
+    }
+
+    @Test
+    void testRateWatchedShowExpectOverLimitRatingException() {
+        try {
+            testShow.markAsWatched();
+            testShow.rate(11);
+            fail("OverLimitRatingException was not thrown");
+        } catch (RateUnwatchedShowException e) {
+            fail("RateUnwatchedShowException caught");
+        } catch (NegativeRatingException e) {
+            fail("NegativeRatingException caught");
+        } catch (OverLimitRatingException e) {
+            // OverLimitRatingException is caught
+        }
+    }
+
+    @Test
+    void testRateNoException() {
+        try {
+            testShow.markAsWatched();
+            testShow.rate(4);
+        } catch (RateUnwatchedShowException | NegativeRatingException | OverLimitRatingException e) {
+            fail("Exception caught");
+        }
+
+        assertEquals(4, testShow.getRating(), 0);
+
+        try {
+            testShow.rate(7.5);
+        } catch (RateUnwatchedShowException | NegativeRatingException | OverLimitRatingException e) {
+            fail("Exception caught");
+        }
+
+        assertEquals(7.5, testShow.getRating(), 0);
     }
 }

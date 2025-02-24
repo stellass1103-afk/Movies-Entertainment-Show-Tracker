@@ -1,12 +1,16 @@
 package model;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.fail;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import exceptions.EmptyCollectionException;
 
 public class AccountTest {
     private Account a1;
@@ -67,37 +71,92 @@ public class AccountTest {
     }
 
     @Test
-    void testFilterShowByGenre() {
+    void testFilterShowByGenreEmptyCollectionException() {
+        try {
+            assertEquals(l1, a1.filterShowByGenre("Comedy"));
+            fail("EmptyCollectionException was not thrown");
+        } catch (EmptyCollectionException e) {
+            // EmptyCollectionException caught
+        }
+    }
+    @Test
+    void testFilterShowByGenreNoException() {
         a1.addAShow(s1);
         a1.addAShow(s2);
         a1.addAShow(s3);
         l1.add(s2);
         l1.add(s3);
-        assertEquals(l1, a1.filterShowByGenre("Comedy"));
+
+        try {
+            assertEquals(l1, a1.filterShowByGenre("Comedy"));
+        } catch (EmptyCollectionException e) {
+            fail("EmptyCollectionException caught");
+        }
+        
     }
 
     @Test
-    void testFilterShowByYear() {
+    void testFilterShowByYearEmptyCollectionException() {
+        try {
+            assertEquals(l1, a1.filterShowByYear(2020));
+            fail("EmptyCollectionException was not thrown");
+        } catch (EmptyCollectionException e) {
+            // EmptyCollectionException caught
+        }
+    }
+
+    @Test
+    void testFilterShowByYearNoException() {
         a1.addAShow(s1);
         a1.addAShow(s2);
         a1.addAShow(s3);
         l1.add(s1);
         l1.add(s2);
-        assertEquals(l1, a1.filterShowByYear(2020));
+        try {
+            assertEquals(l1, a1.filterShowByYear(2020));
+        } catch (EmptyCollectionException e) {
+            fail("EmptyCollectionException caught");;
+        }
     }
 
     @Test
-    void testFilterShowByCountry() {
+    void testFilterShowByCountryEmptyCollectionException() {
+        try {
+            assertEquals(l1, a1.filterShowByCountry("Japan"));
+            fail("EmptyCollectionException was not thrown");
+        } catch (EmptyCollectionException e) {
+            // EmptyCollectionException caught
+        }
+    }
+
+    @Test
+    void testFilterShowByCountryNoException() {
         a1.addAShow(s1);
         a1.addAShow(s2);
         a1.addAShow(s3);
         l1.add(s1);
         l1.add(s3);
-        assertEquals(l1, a1.filterShowByCountry("Korea"));
+        try {
+            assertEquals(l1, a1.filterShowByCountry("Korea"));
+        } catch (EmptyCollectionException e) {
+            fail("EmptyCollectionException caught");
+        }
     }
 
     @Test
-    void testFilterShowByWatchStatus() {
+    void testFilterShowByWatchStatusEmptyCollectionException() {
+        boolean watched = true;
+
+        try {
+            assertEquals(l1, a1.filterShowByWatchStatus(watched));
+            fail("EmptyCollectionException was not thrown");
+        } catch (EmptyCollectionException e) {
+            // EmptyCollectionException caught
+        }
+    }
+
+    @Test
+    void testFilterShowByWatchStatusNoException() {
         boolean watched = true;
         
         s1.markAsWatched();;
@@ -107,6 +166,10 @@ public class AccountTest {
         a1.addAShow(s3);
         l1.add(s1);
         l1.add(s2);
-        assertEquals(l1, a1.filterShowByWatchStatus(watched));
+        try {
+            assertEquals(l1, a1.filterShowByWatchStatus(watched));
+        } catch (EmptyCollectionException e) {
+            fail("EmptyCollectionException caught");
+        }
     }
 }

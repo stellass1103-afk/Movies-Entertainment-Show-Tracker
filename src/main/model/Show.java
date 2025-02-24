@@ -1,5 +1,9 @@
 package model;
 
+import exceptions.NegativeRatingException;
+import exceptions.OverLimitRatingException;
+import exceptions.RateUnwatchedShowException;
+
 // A class representing a show with name, genre, year realeased, 
 // country of origin, watch status and rating
 public class Show {
@@ -9,7 +13,7 @@ public class Show {
     private String country;
     private boolean watchStatus;
     private double rating;
-
+    
     // REQUIRES: year has to be a valid year
     // EFFECTS: instantiates a show with given name, genre, 
     //          year released, country, unwatched
@@ -22,56 +26,67 @@ public class Show {
         this.watchStatus = false;
         this.rating = 0;
     }
-
-    // EFFECTS: returns the show;s name
+    
+    // EFFECTS: returns the show's name
     public String getName() {
         return this.name;
     }
-
+    
     // EFFECTS: returns the show's genre  
     public String getGenre() {
         return this.genre;
     }
-
+    
     // EFFECTS: returns the show's year released
     public int getYear() {
         return this.year;
     }
-
+    
     // EFFECTS: returns the show's country of origin
     public String getCountry() {
         return this.country;
     }
-
+    
     // EFFECTS: returns the show's watch status
     public boolean getWatchStatus() {
         return this.watchStatus;
     }
-
+    
     // EFFECTS: returns the user rating of the show
     public double getRating() {
         return this.rating;
     }
-
+    
     // MODIFIES: this
     // EFFECTS: sets the show watch status to be true
     public void markAsWatched() {
         this.watchStatus = true;
     }
-
+    
     // MODIFIES: this
     // EFFECTS: sets the show watch status to be false
     public void markAsUnwatched() {
         this.watchStatus = false;
     }
 
-    // REQUIRES: show has been watched and 0 <= rating <= 10
     // MODIFIES: this
     // EFFECTS: rate the show that has been watched
-    public void rate(double rating) {
+    public void rate(double rating) throws RateUnwatchedShowException, NegativeRatingException, 
+                                           OverLimitRatingException {
         if (getWatchStatus() == true) {
+            if (rating < 0) {
+                throw new NegativeRatingException();
+            }
+            
+            if (rating > 10) {
+                throw new OverLimitRatingException();
+            }
+            
             this.rating = rating;
         }
+        
+        if (getWatchStatus() == false) {
+            throw new RateUnwatchedShowException();
+        }
     }
-
 }

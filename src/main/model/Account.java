@@ -3,6 +3,8 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import exceptions.EmptyCollectionException;
+
 // A class represents an user account with user id and list of shows
 public class Account {
     private String id;
@@ -34,11 +36,14 @@ public class Account {
         }
     }
 
-    // REQUIRES: shows.size() > 0 
     // EFFECTS: returns a list of shows that match the given genre
-    public List<Show> filterShowByGenre(String genre) {
+    public List<Show> filterShowByGenre(String genre) throws EmptyCollectionException{
         List<Show> filtered = new ArrayList<>();
-        
+
+        if (shows.size() <= 0) {
+            throw new EmptyCollectionException();
+        }
+
         for (Show s : shows) {
             if (s.getGenre().equals(genre)) {
                 filtered.add(s);
@@ -48,11 +53,14 @@ public class Account {
         return filtered;
     }
 
-    // REQUIRES: shows.size() > 0 
     // EFFECTS: returns a list of shows that match the given country
-    public List<Show> filterShowByCountry(String country) {
+    public List<Show> filterShowByCountry(String country) throws EmptyCollectionException {
         List<Show> filtered = new ArrayList<>();
-        
+
+        if (shows.size() <= 0) {
+            throw new EmptyCollectionException();
+        }
+
         for (Show s : shows) {
             if (s.getCountry().equals(country)) {
                 filtered.add(s);
@@ -62,11 +70,14 @@ public class Account {
         return filtered;
     }
 
-    // REQUIRES: shows.size() > 0
     // EFFECTS: returns a list of shows that match the given year
-    public List<Show> filterShowByYear(int year) {
+    public List<Show> filterShowByYear(int year) throws EmptyCollectionException {
         List<Show> filtered = new ArrayList<>();
-        
+
+        if (shows.size() <= 0) {
+            throw new EmptyCollectionException();
+        }
+
         for (Show s : shows) {
             if (s.getYear() == year) {
                 filtered.add(s);
@@ -76,10 +87,13 @@ public class Account {
         return filtered;
     }
 
-    // REQUIRES: shows.size() > 0
     // EFFECTS: returns a list of shows that match the given watchStatus
-    public List<Show> filterShowByWatchStatus(boolean watchStatus) {
+    public List<Show> filterShowByWatchStatus(boolean watchStatus) throws EmptyCollectionException {
         List<Show> filtered = new ArrayList<>();
+
+        if (shows.size() <= 0) {
+            throw new EmptyCollectionException();
+        }
         
         for (Show s : shows) {
             if (s.getWatchStatus() == watchStatus) {

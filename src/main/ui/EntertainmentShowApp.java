@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import exceptions.EmptyCollectionException;
+import exceptions.RatingException;
 import model.Account;
 import model.Show;
 
@@ -225,7 +227,11 @@ public class EntertainmentShowApp {
 
                 System.out.println("You are now able to rate! Please rate this show out of 10!");
             
-                show.rate(Integer.parseInt(this.scanner.nextLine()));
+                try {
+                    show.rate(Double.parseDouble(this.scanner.nextLine()));
+                } catch (RatingException e) {
+                    System.out.println("Invalid rating. Please try again.");
+                }
 
                 break;
 
@@ -267,8 +273,12 @@ public class EntertainmentShowApp {
         Account user = findAccountById(id);
 
         if (user != null) {
-            for (Show s : user.filterShowByGenre(genre)) {
-                System.out.println(s.getName() + " (" + s.getYear() + "), " + s.getGenre() + ", " + s.getCountry());
+            try {
+                for (Show s : user.filterShowByGenre(genre)) {
+                    System.out.println(s.getName() + " (" + s.getYear() + "), " + s.getGenre() + ", " + s.getCountry());
+                }
+            } catch (EmptyCollectionException e) {
+                System.out.println("No shows have been added to the collection");
             }
         }
     }
@@ -286,8 +296,12 @@ public class EntertainmentShowApp {
         Account user = findAccountById(id);
 
         if (user != null) {
-            for (Show s : user.filterShowByYear(year)) {
-                System.out.println(s.getName() + " (" + s.getYear() + "), " + s.getGenre() + ", " + s.getCountry());
+            try {
+                for (Show s : user.filterShowByYear(year)) {
+                    System.out.println(s.getName() + " (" + s.getYear() + "), " + s.getGenre() + ", " + s.getCountry());
+                }
+            } catch (EmptyCollectionException e) {
+                System.out.println("No shows have been added to the collection");
             }
         }
     }
@@ -305,8 +319,12 @@ public class EntertainmentShowApp {
         Account user = findAccountById(id);
 
         if (user != null) {
-            for (Show s : user.filterShowByCountry(country)) {
-                System.out.println(s.getName() + " (" + s.getYear() + "), " + s.getGenre() + ", " + s.getCountry());
+            try {
+                for (Show s : user.filterShowByCountry(country)) {
+                    System.out.println(s.getName() + " (" + s.getYear() + "), " + s.getGenre() + ", " + s.getCountry());
+                }
+            } catch (EmptyCollectionException e) {
+                System.out.println("No shows have been added to the collection");
             }
         }
     }
@@ -333,9 +351,13 @@ public class EntertainmentShowApp {
         }
 
         if (user != null) {
-            for (Show s : user.filterShowByWatchStatus(watched)) {
-                System.out.println(s.getName() + " (" + s.getYear() + "), " + s.getGenre() + ", " + s.getCountry()
-                                    + ", Ratings: " + s.getRating() + "/10");  
+            try {
+                for (Show s : user.filterShowByWatchStatus(watched)) {
+                    System.out.println(s.getName() + " (" + s.getYear() + "), " + s.getGenre() + ", " + s.getCountry()
+                                        + ", Ratings: " + s.getRating() + "/10");  
+                }
+            } catch (EmptyCollectionException e) {
+                System.out.println("No shows have been added to the collection");
             }
         }
     }
