@@ -36,7 +36,7 @@ public class JsonReaderTest {
 
     @Test
     void testReaderGeneralAccount() {
-        JsonReader reader = new JsonReader(".data/testReaderGeneralAccount.json");
+        JsonReader reader = new JsonReader("./data/testReaderGeneralAccount.json");
         try {
             Account acc = reader.read();
             assertEquals("ID2", acc.getId());
