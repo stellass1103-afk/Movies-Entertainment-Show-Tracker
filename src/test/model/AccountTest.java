@@ -52,6 +52,17 @@ public class AccountTest {
     }
 
     @Test
+    void testNumShows() {
+        assertEquals(0, a1.numShows());
+        assertEquals(0, a2.numShows());
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a2.addAShow(s3);
+        assertEquals(2, a1.numShows());
+        assertEquals(1, a2.numShows());
+    }
+
+    @Test
     void testAddAShowNotInCollection() {
         a1.addAShow(s1);
         a1.addAShow(s2);
