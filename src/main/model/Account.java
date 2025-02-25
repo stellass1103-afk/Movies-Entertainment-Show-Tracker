@@ -32,7 +32,7 @@ public class Account implements Writable {
 
     // EFFECTS: return the size of shows list in the account
     public int numShows() {
-        return 0;
+        return this.shows.size();
     }
 
     // MODIFIES: this
