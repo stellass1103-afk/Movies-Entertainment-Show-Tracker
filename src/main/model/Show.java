@@ -1,12 +1,15 @@
 package model;
 
+import org.json.JSONObject;
+
 import exceptions.NegativeRatingException;
 import exceptions.OverLimitRatingException;
 import exceptions.RateUnwatchedShowException;
+import persistence.Writable;
 
 // A class representing a show with name, genre, year realeased, 
 // country of origin, watch status and rating
-public class Show {
+public class Show implements Writable {
     private String name;
     private String genre;
     private int year;
@@ -88,5 +91,11 @@ public class Show {
         if (getWatchStatus() == false) {
             throw new RateUnwatchedShowException();
         }
+    }
+
+    // EFFECTS: converts Show object to JSON object
+    @Override
+    public JSONObject toJson() {
+
     }
 }

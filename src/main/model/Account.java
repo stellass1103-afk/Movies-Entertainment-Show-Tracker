@@ -3,10 +3,13 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONObject;
+
 import exceptions.EmptyCollectionException;
+import persistence.Writable;
 
 // A class represents an user account with user id and list of shows
-public class Account {
+public class Account implements Writable {
     private String id;
     private List<Show> shows;
 
@@ -102,6 +105,12 @@ public class Account {
         }
 
         return filtered;
+    }
+
+    // EFFECTS: converts Account object to JSON object
+    @Override
+    public JSONObject toJson() {
+
     }
 }
 
