@@ -30,6 +30,11 @@ public class Account implements Writable {
         return this.shows;
     }
 
+    // EFFECTS: return the size of shows list in the account
+    public int numShows() {
+        return 0;
+    }
+
     // MODIFIES: this
     // EFFECTS: adds a given show to user's show collection
     //          if the show is not in the collection
