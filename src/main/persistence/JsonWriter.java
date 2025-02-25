@@ -1,6 +1,7 @@
 package persistence;
 
 // A writer that writes JSON representation of account to file
+// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonWriter {
 
     // EFFECTS: instantiates a JSON writer writes to destination file
