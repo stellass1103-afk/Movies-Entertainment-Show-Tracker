@@ -4,12 +4,14 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
 import java.io.IOException;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
 import model.Account;
+import model.Show;
 
-public class JsonReaderTest {
+public class JsonReaderTest extends JsonTest {
 
     @Test
     void testReaderFileNotExisted() {
@@ -40,6 +42,10 @@ public class JsonReaderTest {
         try {
             Account acc = reader.read();
             assertEquals("ID2", acc.getId());
+            List<Show> shows = acc.getShows();
+            assertEquals(2, shows.size());
+            checkShow("The Conjuring", "Horror", 2013, "United States", shows.get(0));
+            checkShow("The First Frost", "Romance", 2025, "China", shows.get(1));
         } catch (IOException e) {
             fail("IOException should not be caught");
         }
