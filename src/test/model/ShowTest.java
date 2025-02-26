@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -153,5 +154,16 @@ public class ShowTest {
         }
 
         assertEquals(7.5, testShow.getRating(), 0);
+    }
+
+    @Test
+    void testToJson() {
+        JSONObject json = testShow.toJson();
+        assertEquals(NAME, json.get("name"));
+        assertEquals(GENRE, json.get("genre"));
+        assertEquals(YEAR, json.get("year"));
+        assertEquals(COUNTRY, json.get("country"));
+        assertEquals(false, json.get("watchStatus"));
+        assertEquals(0.0, json.get("rating"));
     }
 }
