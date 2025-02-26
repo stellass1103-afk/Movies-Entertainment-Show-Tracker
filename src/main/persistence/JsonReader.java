@@ -32,7 +32,7 @@ public class JsonReader {
 
 
     // EFFECTS: reads and returns source file as string
-    public String readFile(String source) throws IOException {
+    private String readFile(String source) throws IOException {
         StringBuilder contentBuilder = new StringBuilder();
 
         try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
@@ -43,7 +43,7 @@ public class JsonReader {
     }
 
     // EFFECTS: parse Account from JSON and returns it
-    public Account parseAccount(JSONObject jsonObject) {
+    private Account parseAccount(JSONObject jsonObject) {
         String id = jsonObject.getString("id");
         Account acc = new Account(id);
         addShows(acc, jsonObject);
@@ -52,7 +52,7 @@ public class JsonReader {
     
     // MODIFIES: acc
     // EFFECTS: parses shows from JSON object and add them to account
-    public void addShows(Account acc, JSONObject jsonObject) {
+    private void addShows(Account acc, JSONObject jsonObject) {
         JSONArray jsonArray = jsonObject.getJSONArray("shows");
         for (Object json : jsonArray) {
             JSONObject nextShow = (JSONObject) json;
@@ -62,7 +62,7 @@ public class JsonReader {
 
     // MODIFIES: acc
     // EFFECTS: parses show from JSON object and add it to account 
-    public void addShow(Account acc, JSONObject jsonObject) {
+    private void addShow(Account acc, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         String genre = jsonObject.getString("genre");
         int year = jsonObject.getInt("year");

@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 
 import model.Show;
 
+// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonTest {
     protected void checkShow(String name, String genre, int year, String country, Show show) {
         assertEquals(name, show.getName());

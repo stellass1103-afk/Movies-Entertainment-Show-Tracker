@@ -6,19 +6,19 @@ import static org.junit.Assert.fail;
 import java.io.IOException;
 import java.util.List;
 
-import org.json.JSONWriter;
 import org.junit.Test;
 
 import model.Account;
 import model.Show;
 
+// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonWriterTest extends JsonTest {
 
     @Test
-    void testWriterInvalidFile() {
+    public void testWriterInvalidFile() {
         try {
             Account acc = new Account("testID");
-            JSONWriter writer = new JSONWriter("./data/my\0illegal:fileName.json");
+            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
             writer.open();
             fail("IOException was not thrown");
         } catch (IOException e) {
@@ -27,10 +27,10 @@ public class JsonWriterTest extends JsonTest {
     }
 
     @Test 
-    void testWriterEmptyAccount() {
+    public void testWriterEmptyAccount() {
         try {
             Account acc = new Account("ID1");
-            JSONWriter writer = new JSONWriter("./data/testWriterEmptyAccount.json");
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyAccount.json");
             writer.open();
             writer.write(acc);
             writer.close();
@@ -45,10 +45,10 @@ public class JsonWriterTest extends JsonTest {
     }
 
     @Test
-    void testWriterGeneralAccount() {
+    public void testWriterGeneralAccount() {
         try {
             Account acc = new Account("ID2");
-            JSONWriter writer = new JSONWriter("./data/testWriterGeneralAccount.json");
+            JsonWriter writer = new JsonWriter("./data/testWriterGeneralAccount.json");
             writer.open();
             writer.write(acc);
             writer.close();

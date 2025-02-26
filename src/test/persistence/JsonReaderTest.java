@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import model.Account;
 import model.Show;
 
+// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonReaderTest extends JsonTest {
 
     @Test
