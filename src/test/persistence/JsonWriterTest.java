@@ -8,12 +8,14 @@ import java.util.List;
 
 import org.junit.Test;
 
+import exceptions.NegativeRatingException;
+import exceptions.OverLimitRatingException;
+import exceptions.RateUnwatchedShowException;
 import model.Account;
 import model.Show;
 
-// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
-public class JsonWriterTest extends JsonTest {
-
+public class JsonWriterTest extends JsonTest{
+    
     @Test
     public void testWriterInvalidFile() {
         try {
@@ -26,7 +28,7 @@ public class JsonWriterTest extends JsonTest {
         }
     }
 
-    @Test 
+    @Test
     public void testWriterEmptyAccount() {
         try {
             Account acc = new Account("ID1");
@@ -40,7 +42,7 @@ public class JsonWriterTest extends JsonTest {
             assertEquals("ID1", acc.getId());
             assertEquals(0, acc.numShows());
         } catch (IOException e) {
-            fail("IOException should not be caught");
+            fail("IOException caught");
         }
     }
 
@@ -48,6 +50,16 @@ public class JsonWriterTest extends JsonTest {
     public void testWriterGeneralAccount() {
         try {
             Account acc = new Account("ID2");
+            Show s1 = new Show("The Conjuring", "Horror", 2013, "United States");
+            Show s2 = new Show("The First Frost", "Romance", 2025, "China");
+            s2.markAsWatched();
+            try {
+                s2.rate(10);
+            } catch (RateUnwatchedShowException | NegativeRatingException | OverLimitRatingException e) {
+                fail("No exceptions should be caught");
+            }
+            acc.addAShow(s1);
+            acc.addAShow(s2);
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralAccount.json");
             writer.open();
             writer.write(acc);
@@ -56,13 +68,12 @@ public class JsonWriterTest extends JsonTest {
             JsonReader reader = new JsonReader("./data/testWriterGeneralAccount.json");
             acc = reader.read();
             assertEquals("ID2", acc.getId());
-            List<Show> shows = acc.getShows();
+            List<Show> shows = acc.getShows(); 
             assertEquals(2, shows.size());
-            checkShow("The Conjuring", "Horror", 2013, "United States", shows.get(0));
-            checkShow("The First Frost", "Romance", 2025, "China", shows.get(1));
-
+            checkShow("The Conjuring", "Horror", 2013, "United States", false, 0, shows.get(0));
+            checkShow("The First Frost", "Romance", 2025, "China", true, 10, shows.get(1));    
         } catch (IOException e) {
-            fail("IOException should not be caught");
+            fail("IOException caught");
         }
     }
 }

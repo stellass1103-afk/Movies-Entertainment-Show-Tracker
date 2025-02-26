@@ -45,8 +45,8 @@ public class JsonReaderTest extends JsonTest {
             assertEquals("ID2", acc.getId());
             List<Show> shows = acc.getShows();
             assertEquals(2, shows.size());
-            checkShow("The Conjuring", "Horror", 2013, "United States", shows.get(0));
-            checkShow("The First Frost", "Romance", 2025, "China", shows.get(1));
+            checkShow("The Conjuring", "Horror", 2013, "United States", false, 0, shows.get(0));
+            checkShow("The First Frost", "Romance", 2025, "China", true, 10, shows.get(1));
         } catch (IOException e) {
             fail("IOException should not be caught");
         }

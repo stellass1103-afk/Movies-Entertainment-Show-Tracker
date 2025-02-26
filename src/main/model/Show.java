@@ -96,6 +96,13 @@ public class Show implements Writable {
     // EFFECTS: converts Show object to JSON object
     @Override
     public JSONObject toJson() {
-
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("genre", genre);
+        json.put("year", year);
+        json.put("country", country);
+        json.put("watchStatus", watchStatus);
+        json.put("rating", rating);
+        return json;
     }
 }
