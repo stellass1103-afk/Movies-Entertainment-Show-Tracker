@@ -9,6 +9,10 @@ import java.util.stream.Stream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import exceptions.NegativeRatingException;
+import exceptions.OverLimitRatingException;
+import exceptions.RateUnwatchedShowException;
+import exceptions.RatingException;
 import model.Account;
 import model.Show;
 
@@ -24,7 +28,7 @@ public class JsonReader {
 
     // EFFECTS: reads and returns account from file
     //          throws IOException if an error occurs while reading
-    public Account read() throws IOException {
+    public Account read() throws IOException, RatingException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
         return parseAccount(jsonObject);
@@ -43,7 +47,7 @@ public class JsonReader {
     }
 
     // EFFECTS: parse Account from JSON and returns it
-    private Account parseAccount(JSONObject jsonObject) {
+    private Account parseAccount(JSONObject jsonObject) throws RatingException {
         String id = jsonObject.getString("id");
         Account acc = new Account(id);
         addShows(acc, jsonObject);
@@ -52,7 +56,7 @@ public class JsonReader {
     
     // MODIFIES: acc
     // EFFECTS: parses shows from JSON object and add them to account
-    private void addShows(Account acc, JSONObject jsonObject) {
+    private void addShows(Account acc, JSONObject jsonObject) throws RatingException {
         JSONArray jsonArray = jsonObject.getJSONArray("shows");
         for (Object json : jsonArray) {
             JSONObject nextShow = (JSONObject) json;
@@ -62,12 +66,19 @@ public class JsonReader {
 
     // MODIFIES: acc
     // EFFECTS: parses show from JSON object and add it to account 
-    private void addShow(Account acc, JSONObject jsonObject) {
+    private void addShow(Account acc, JSONObject jsonObject) throws RatingException {
         String name = jsonObject.getString("name");
         String genre = jsonObject.getString("genre");
         int year = jsonObject.getInt("year");
         String country = jsonObject.getString("country");
         Show show = new Show(name, genre, year, country);
+
+        boolean watchStatus = jsonObject.getBoolean("watchStatus");
+        if (watchStatus == true) {
+            show.markAsWatched();
+            double rating = jsonObject.getDouble("rating");
+            show.rate(rating);
+        }
         acc.addAShow(show);
     }
 }
