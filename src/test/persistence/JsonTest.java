@@ -15,5 +15,4 @@ public class JsonTest {
         assertEquals(watchStatus, show.getWatchStatus());
         assertEquals(rating, show.getRating(), 0);
     }
-
 }

@@ -4,17 +4,17 @@
             "country": "United States",
             "year": 2013,
             "watchStatus": false,
-            "name": "The Conjuring",
+            "rating": 0,
             "genre": "Horror",
-            "rating": 0
+            "name": "The Conjuring"
         },
         {
             "country": "China",
             "year": 2025,
             "watchStatus": true,
-            "name": "The First Frost",
+            "rating": 10,
             "genre": "Romance",
-            "rating": 10
+            "name": "The First Frost"
         }
     ],
     "id": "ID2"

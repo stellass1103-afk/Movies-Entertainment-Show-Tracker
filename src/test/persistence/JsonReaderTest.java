@@ -8,6 +8,10 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import exceptions.NegativeRatingException;
+import exceptions.OverLimitRatingException;
+import exceptions.RateUnwatchedShowException;
+import exceptions.RatingException;
 import model.Account;
 import model.Show;
 
@@ -15,18 +19,20 @@ import model.Show;
 public class JsonReaderTest extends JsonTest {
 
     @Test
-    void testReaderFileNotExisted() {
+    void testReaderFileNotExisted()  {
         JsonReader reader = new JsonReader("./data/noFile.json");
         try {
             Account acc = reader.read();
             fail("IOException was not thrown");
         } catch (IOException e) {
             // IOException caught 
+        } catch (RatingException e) {
+            fail("RatingException should not be caught");
         }
     }
 
     @Test
-    void testReaderEmptyAccount() {
+    void testReaderEmptyAccount()  {
         JsonReader reader = new JsonReader("./data/testReaderEmptyAccount.json");
         try {
             Account acc = reader.read();
@@ -34,11 +40,13 @@ public class JsonReaderTest extends JsonTest {
             assertEquals(0, acc.numShows());
         } catch (IOException e) {
             fail("IOException should not be caught");
+        } catch (RatingException e) {
+            fail("RatingException should not be caught");
         }
     }
 
     @Test
-    void testReaderGeneralAccount() {
+    void testReaderGeneralAccount()  {
         JsonReader reader = new JsonReader("./data/testReaderGeneralAccount.json");
         try {
             Account acc = reader.read();
@@ -49,6 +57,8 @@ public class JsonReaderTest extends JsonTest {
             checkShow("The First Frost", "Romance", 2025, "China", true, 10, shows.get(1));
         } catch (IOException e) {
             fail("IOException should not be caught");
+        } catch (RatingException e) {
+            fail("RatingException should not be caught");
         }
     }
 

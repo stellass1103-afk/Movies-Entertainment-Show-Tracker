@@ -12,6 +12,7 @@ import org.junit.Test;
 import exceptions.NegativeRatingException;
 import exceptions.OverLimitRatingException;
 import exceptions.RateUnwatchedShowException;
+import exceptions.RatingException;
 import model.Account;
 import model.Show;
 
@@ -46,6 +47,8 @@ public class JsonWriterTest extends JsonTest{
             assertEquals(0, acc.numShows());
         } catch (IOException e) {
             fail("IOException caught");
+        } catch (RatingException e) {
+            fail("RatingException should not be caught");
         }
     }
 
@@ -78,6 +81,8 @@ public class JsonWriterTest extends JsonTest{
             checkShow("The First Frost", "Romance", 2025, "China", true, 10, shows.get(1));    
         } catch (IOException e) {
             fail("IOException caught");
+        } catch (RatingException e) {
+            fail("RatingException should not be caught");
         }
     }
 }
