@@ -3,7 +3,9 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
+import org.junit.Test;
 
 import exceptions.EmptyCollectionException;
 import persistence.Writable;
@@ -115,7 +117,21 @@ public class Account implements Writable {
     // EFFECTS: converts Account object to JSON object
     @Override
     public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("id", id);
+        json.put("shows", shows);
+        return json;
+    }
 
+    // EFFECTS: converts shows to JSONArray and returns it
+    private JSONArray showsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Show s : shows) {
+            jsonArray.put(s.toJson());
+        }
+
+        return jsonArray;
     }
 }
 

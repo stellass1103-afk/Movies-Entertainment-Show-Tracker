@@ -2,19 +2,19 @@
     "shows": [
         {
             "country": "United States",
-            "watchStatus": false,
             "year": 2013,
+            "watchStatus": false,
+            "name": "The Conjuring",
             "genre": "Horror",
-            "rating": 0,
-            "name": "The Conjuring"
+            "rating": 0
         },
         {
             "country": "China",
-            "watchStatus": true,
             "year": 2025,
+            "watchStatus": true,
+            "name": "The First Frost",
             "genre": "Romance",
-            "rating": 10,
-            "name": "The First Frost"
+            "rating": 10
         }
     ],
     "id": "ID2"
