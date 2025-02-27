@@ -5,6 +5,7 @@ import org.json.JSONObject;
 import exceptions.NegativeRatingException;
 import exceptions.OverLimitRatingException;
 import exceptions.RateUnwatchedShowException;
+import exceptions.RatingException;
 import persistence.Writable;
 
 // A class representing a show with name, genre, year realeased, 
@@ -74,8 +75,7 @@ public class Show implements Writable {
 
     // MODIFIES: this
     // EFFECTS: rate the show that has been watched
-    public void rate(double rating) throws RateUnwatchedShowException, NegativeRatingException, 
-                                           OverLimitRatingException {
+    public void rate(double rating) throws RatingException {
         if (getWatchStatus() == true) {
             if (rating < 0) {
                 throw new NegativeRatingException();
