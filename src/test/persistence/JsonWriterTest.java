@@ -3,6 +3,7 @@ package persistence;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
@@ -20,7 +21,8 @@ public class JsonWriterTest extends JsonTest{
     public void testWriterInvalidFile() {
         try {
             Account acc = new Account("testID");
-            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
+            File file = new File("./data/my\0illegal:fileName.json");
+            JsonWriter writer = new JsonWriter(file);
             writer.open();
             fail("IOException was not thrown");
         } catch (IOException e) {
@@ -32,7 +34,8 @@ public class JsonWriterTest extends JsonTest{
     public void testWriterEmptyAccount() {
         try {
             Account acc = new Account("ID1");
-            JsonWriter writer = new JsonWriter("./data/testWriterEmptyAccount.json");
+            File file = new File("./data/testWriterEmptyAccount.json");
+            JsonWriter writer = new JsonWriter(file);
             writer.open();
             writer.write(acc);
             writer.close();
@@ -60,7 +63,8 @@ public class JsonWriterTest extends JsonTest{
             }
             acc.addAShow(s1);
             acc.addAShow(s2);
-            JsonWriter writer = new JsonWriter("./data/testWriterGeneralAccount.json");
+            File file = new File("./data/testWriterGeneralAccount.json");
+            JsonWriter writer = new JsonWriter(file);
             writer.open();
             writer.write(acc);
             writer.close();

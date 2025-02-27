@@ -13,18 +13,18 @@ import model.Account;
 public class JsonWriter {
     private static final int TAB = 4;
     private PrintWriter writer;
-    private String destination;
+    private File file;
 
     // EFFECTS: instantiates a JSON writer writes to destination file
-    public JsonWriter(String destination) {
-        this.destination = destination;
+    public JsonWriter(File file) {
+        this.file = file;
     }
 
     // MODIFIES: this
     // EFFECTS: opens writer and throws FileNotFoundException if file
     //          cannot be opened
     public void open() throws FileNotFoundException {
-        writer = new PrintWriter(new File(destination));
+        writer = new PrintWriter(file);
     }
 
     // MODIFIES: this
