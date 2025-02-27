@@ -8,10 +8,10 @@ import org.json.JSONObject;
 import persistence.Writable;
 
 // A class represents a list of all accounts created
-public class Accounts implements Writable {
+public class AccountCollection implements Writable {
 
     // EFFECTS: construct an account collection with 0 account added
-    public Accounts() {
+    public AccountCollection() {
 
     }
 
