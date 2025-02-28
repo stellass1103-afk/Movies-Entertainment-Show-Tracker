@@ -1,18 +1,21 @@
 package model;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import exceptions.EmptyCollectionException;
+import exceptions.RatingException;
+import persistence.JsonTest;
 
-public class AccountTest {
+public class AccountTest extends JsonTest{
     private Account a1;
     private Account a2;
     private List<Show> l1;
@@ -95,15 +98,14 @@ public class AccountTest {
         a1.addAShow(s1);
         a1.addAShow(s2);
         a1.addAShow(s3);
-        l1.add(s2);
-        l1.add(s3);
 
         try {
-            assertEquals(l1, a1.filterShowByGenre("Comedy"));
+            assertEquals(2, a1.filterShowByGenre("Comedy").size());
+            assertEquals(s2, a1.filterShowByGenre("Comedy").get(0));
+            assertEquals(s3, a1.filterShowByGenre("Comedy").get(1));
         } catch (EmptyCollectionException e) {
             fail("EmptyCollectionException caught");
         }
-        
     }
 
     @Test
@@ -121,10 +123,11 @@ public class AccountTest {
         a1.addAShow(s1);
         a1.addAShow(s2);
         a1.addAShow(s3);
-        l1.add(s1);
-        l1.add(s2);
+        
         try {
-            assertEquals(l1, a1.filterShowByYear(2020));
+            assertEquals(2, a1.filterShowByYear(2020).size());
+            assertEquals(s1, a1.filterShowByYear(2020).get(0));
+            assertEquals(s2, a1.filterShowByYear(2020).get(1));
         } catch (EmptyCollectionException e) {
             fail("EmptyCollectionException caught");;
         }
@@ -145,10 +148,11 @@ public class AccountTest {
         a1.addAShow(s1);
         a1.addAShow(s2);
         a1.addAShow(s3);
-        l1.add(s1);
-        l1.add(s3);
+
         try {
-            assertEquals(l1, a1.filterShowByCountry("Korea"));
+            assertEquals(2, a1.filterShowByCountry("Korea").size());
+            assertEquals(s1, a1.filterShowByCountry("Korea").get(0));
+            assertEquals(s3, a1.filterShowByCountry("Korea").get(1));
         } catch (EmptyCollectionException e) {
             fail("EmptyCollectionException caught");
         }
@@ -175,12 +179,55 @@ public class AccountTest {
         a1.addAShow(s1);
         a1.addAShow(s2);
         a1.addAShow(s3);
-        l1.add(s1);
-        l1.add(s2);
+   
         try {
-            assertEquals(l1, a1.filterShowByWatchStatus(watched));
+            assertEquals(2, a1.filterShowByWatchStatus(watched).size());
+            assertEquals(s1, a1.filterShowByWatchStatus(watched).get(0));
+            assertEquals(s2, a1.filterShowByWatchStatus(watched).get(1));
         } catch (EmptyCollectionException e) {
             fail("EmptyCollectionException caught");
         }
+    }
+
+    @Test
+    void testToJsonEmptyAccount() {
+        JSONObject json = a1.toJson();
+        assertEquals("A", json.get("id"));
+        JSONArray testArray = json.getJSONArray("shows");
+        assertEquals(0, testArray.length());
+      
+    }
+
+    @Test
+    void testToJsonGeneralAccount() {
+        a1.addAShow(s1);
+        s2.markAsWatched();
+        try {
+            s2.rate(4.5);
+        } catch (RatingException e) {
+            fail("RatingException should not be caught");
+        }
+        a1.addAShow(s2);
+
+        JSONObject json = a1.toJson();
+        assertEquals("A", json.get("id"));
+        JSONArray testArray = json.getJSONArray("shows");
+        assertEquals(2, testArray.length());
+
+        JSONObject j1 = testArray.getJSONObject(0);
+        assertEquals("1", j1.get("name"));
+        assertEquals("Horror", j1.get("genre"));
+        assertEquals(2020, j1.getInt("year"));
+        assertEquals("Korea", j1.get("country"));
+        assertEquals(false, j1.get("watchStatus"));
+        assertEquals(0.0, j1.get("rating"));
+
+        JSONObject j2 = testArray.getJSONObject(1);
+        assertEquals("2", j2.get("name"));
+        assertEquals("Comedy", j2.get("genre"));
+        assertEquals(2020, j2.get("year"));
+        assertEquals("Japan", j2.get("country"));
+        assertEquals(true, j2.get("watchStatus"));
+        assertEquals(4.5, j2.get("rating"));
     }
 }

@@ -1,16 +1,13 @@
 package persistence;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
-import exceptions.NegativeRatingException;
-import exceptions.OverLimitRatingException;
-import exceptions.RateUnwatchedShowException;
 import exceptions.RatingException;
 import model.Account;
 import model.Show;
@@ -55,11 +52,12 @@ public class JsonReaderTest extends JsonTest {
             assertEquals(2, shows.size());
             checkShow("The Conjuring", "Horror", 2013, "United States", false, 0, shows.get(0));
             checkShow("The First Frost", "Romance", 2025, "China", true, 10, shows.get(1));
+
         } catch (IOException e) {
             fail("IOException should not be caught");
         } catch (RatingException e) {
             fail("RatingException should not be caught");
         }
+        
     }
-
 }
