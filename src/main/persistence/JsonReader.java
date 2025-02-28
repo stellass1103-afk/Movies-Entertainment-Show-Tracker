@@ -9,9 +9,6 @@ import java.util.stream.Stream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import exceptions.NegativeRatingException;
-import exceptions.OverLimitRatingException;
-import exceptions.RateUnwatchedShowException;
 import exceptions.RatingException;
 import model.Account;
 import model.Show;
