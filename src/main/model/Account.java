@@ -9,6 +9,7 @@ import exceptions.EmptyCollectionException;
 import persistence.Writable;
 
 // A class represents an user account with user id and list of shows
+// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class Account implements Writable {
     private String id;
     private List<Show> shows;

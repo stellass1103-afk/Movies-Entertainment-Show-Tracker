@@ -16,6 +16,7 @@ import exceptions.RatingException;
 import model.Account;
 import model.Show;
 
+// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonWriterTest extends JsonTest{
     
     @Test

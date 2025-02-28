@@ -9,6 +9,7 @@ import persistence.Writable;
 
 // A class representing a show with name, genre, year realeased, 
 // country of origin, watch status and rating
+// Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class Show implements Writable {
     private String name;
     private String genre;
