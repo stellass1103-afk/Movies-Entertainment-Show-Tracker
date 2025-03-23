@@ -15,7 +15,7 @@ public class Show implements Writable {
     private String genre;
     private int year;
     private String country;
-    private boolean watchStatus;
+    private String watchStatus;
     private double rating;
     
     // REQUIRES: year has to be a valid year
@@ -27,7 +27,7 @@ public class Show implements Writable {
         this.genre = genre;
         this.year = year;
         this.country = country;
-        this.watchStatus = false;
+        this.watchStatus = "Unwatched";
         this.rating = 0;
     }
     
@@ -52,8 +52,8 @@ public class Show implements Writable {
     }
     
     // EFFECTS: returns the show's watch status
-    public boolean getWatchStatus() {
-        return this.watchStatus;
+    public String getWatchStatus() {
+        return watchStatus;
     }
     
     // EFFECTS: returns the user rating of the show
@@ -64,20 +64,20 @@ public class Show implements Writable {
     // MODIFIES: this
     // EFFECTS: sets the show watch status to be true
     public void markAsWatched() {
-        this.watchStatus = true;
+        this.watchStatus = "Watched";
     }
     
     // MODIFIES: this
     // EFFECTS: sets the show watch status to be false
     public void markAsUnwatched() {
-        this.watchStatus = false;
+        this.watchStatus = "Unwatched";
     }
 
     // MODIFIES: this
     // EFFECTS: rate the show that has been watched
     public void rate(double rating) throws RateUnwatchedShowException, NegativeRatingException, 
                                            OverLimitRatingException {
-        if (getWatchStatus() == true) {
+        if (getWatchStatus().equals("Watched")) {
             if (rating < 0) {
                 throw new NegativeRatingException();
             }
@@ -89,7 +89,7 @@ public class Show implements Writable {
             this.rating = rating;
         }
         
-        if (getWatchStatus() == false) {
+        if (getWatchStatus().equals("Unwatched")) {
             throw new RateUnwatchedShowException();
         }
     }

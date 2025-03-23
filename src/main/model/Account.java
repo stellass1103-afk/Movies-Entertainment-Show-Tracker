@@ -5,7 +5,6 @@ import java.util.List;
 
 import org.json.JSONObject;
 
-import exceptions.EmptyCollectionException;
 import persistence.Writable;
 
 // A class represents an user account with user id and list of shows
@@ -43,74 +42,6 @@ public class Account implements Writable {
         if (!shows.contains(show)) {
             shows.add(show);
         }
-    }
-
-    // EFFECTS: returns a list of shows that match the given genre
-    public List<Show> filterShowByGenre(String genre) throws EmptyCollectionException{
-        List<Show> filtered = new ArrayList<>();
-
-        if (shows.size() <= 0) {
-            throw new EmptyCollectionException();
-        }
-
-        for (Show s : shows) {
-            if (s.getGenre().equals(genre)) {
-                filtered.add(s);
-            }
-        }
-
-        return filtered;
-    }
-
-    // EFFECTS: returns a list of shows that match the given country
-    public List<Show> filterShowByCountry(String country) throws EmptyCollectionException {
-        List<Show> filtered = new ArrayList<>();
-
-        if (shows.size() <= 0) {
-            throw new EmptyCollectionException();
-        }
-
-        for (Show s : shows) {
-            if (s.getCountry().equals(country)) {
-                filtered.add(s);
-            }
-        }
-
-        return filtered;
-    }
-
-    // EFFECTS: returns a list of shows that match the given year
-    public List<Show> filterShowByYear(int year) throws EmptyCollectionException {
-        List<Show> filtered = new ArrayList<>();
-
-        if (shows.size() <= 0) {
-            throw new EmptyCollectionException();
-        }
-
-        for (Show s : shows) {
-            if (s.getYear() == year) {
-                filtered.add(s);
-            }
-        }
-
-        return filtered;
-    }
-
-    // EFFECTS: returns a list of shows that match the given watchStatus
-    public List<Show> filterShowByWatchStatus(boolean watchStatus) throws EmptyCollectionException {
-        List<Show> filtered = new ArrayList<>();
-
-        if (shows.size() <= 0) {
-            throw new EmptyCollectionException();
-        }
-        
-        for (Show s : shows) {
-            if (s.getWatchStatus() == watchStatus) {
-                filtered.add(s);
-            }
-        }
-
-        return filtered;
     }
 
     // EFFECTS: converts Account object to JSON object

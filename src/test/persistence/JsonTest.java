@@ -7,7 +7,7 @@ import model.Show;
 // Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonTest {
     protected void checkShow(String name, String genre, int year, String country, 
-                              boolean watchStatus, double rating, Show show) {
+                              String watchStatus, double rating, Show show) {
         assertEquals(name, show.getName());
         assertEquals(genre, show.getGenre());
         assertEquals(year, show.getYear());

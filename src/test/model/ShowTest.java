@@ -31,7 +31,7 @@ public class ShowTest {
         assertEquals(GENRE, testShow.getGenre());
         assertEquals(YEAR, testShow.getYear());
         assertEquals(COUNTRY, testShow.getCountry());
-        assertFalse(testShow.getWatchStatus());
+        assertEquals("Unwatched", testShow.getWatchStatus());
         assertEquals(0, testShow.getRating(), 0);
     }
 
@@ -45,9 +45,9 @@ public class ShowTest {
 
     @Test
     void testGetWatchStatus() {
-        assertFalse(testShow.getWatchStatus());
+        assertEquals("Unwatched", testShow.getWatchStatus());
         testShow.markAsWatched();
-        assertTrue(testShow.getWatchStatus());
+        assertEquals("Watched", testShow.getWatchStatus());
     }
 
     @Test
@@ -73,21 +73,21 @@ public class ShowTest {
     @Test
     void testMarkAsWatched() {
         testShow.markAsUnwatched();
-        assertFalse(testShow.getWatchStatus());
+        assertEquals("Unwatched", testShow.getWatchStatus());
         testShow.markAsWatched();
-        assertTrue(testShow.getWatchStatus());
+        assertEquals("Watched", testShow.getWatchStatus());
         testShow.markAsWatched();
-        assertTrue(testShow.getWatchStatus());
+        assertEquals("Watched", testShow.getWatchStatus());
     }
 
     @Test
     void testMarkAsUnwatched() {
         testShow.markAsWatched();
-        assertTrue(testShow.getWatchStatus());
+        assertEquals("Watched", testShow.getWatchStatus());
         testShow.markAsUnwatched();
-        assertFalse(testShow.getWatchStatus());
+        assertEquals("Unwatched", testShow.getWatchStatus());
         testShow.markAsUnwatched();
-        assertFalse(testShow.getWatchStatus());
+        assertEquals("Unwatched", testShow.getWatchStatus());
     }
 
     @Test
@@ -163,7 +163,7 @@ public class ShowTest {
         assertEquals(GENRE, json.get("genre"));
         assertEquals(YEAR, json.get("year"));
         assertEquals(COUNTRY, json.get("country"));
-        assertEquals(false, json.get("watchStatus"));
+        assertEquals("Unwatched", json.get("watchStatus"));
         assertEquals(0.0, json.get("rating"));
     }
 }

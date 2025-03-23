@@ -16,20 +16,21 @@ I think that making an application that I need myself is a way to make use of my
 
 ### User Stories
 
-##### Phase 1
-
 - As a user, I want to be able to create an account for the application
 - As a user, I want to be able to add shows to my account
 - As a user, I want to be able to view all the shows added into my account
 - As a user, I want to be able to filter the shows added to my account by genre, year realeased,
   country of origin or watch status
 - As a user, I want to be able to rate the shows that I have watched
-
-##### Phase 2
-
 - As a user, I want to save my show collection in my account after I quit the program
 - As a user, I want to be able to reload my show collection in my account without having to create a new one
 
-##### Phase 3
+### Instruction for End User
 
-##### Phase 4
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by 
+log in then select "Add a new show" button
+- You can generate the second required action related to the user story "adding multiple Xs to a Y" by
+log in the select "View your show collection" button
+- You can locate my visual component by the logo on the log in screen and main menu background
+- You can save the state of my application by log in and select "Save account data" button
+- You can reload the state of my application by log in and select "Load account data" button

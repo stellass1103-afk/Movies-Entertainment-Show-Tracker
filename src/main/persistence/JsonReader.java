@@ -70,8 +70,8 @@ public class JsonReader {
         String country = jsonObject.getString("country");
         Show show = new Show(name, genre, year, country);
 
-        boolean watchStatus = jsonObject.getBoolean("watchStatus");
-        if (watchStatus == true) {
+        String watchStatus = jsonObject.getString("watchStatus");
+        if (watchStatus.equals("Watched")) {
             show.markAsWatched();
             double rating = jsonObject.getDouble("rating");
             show.rate(rating);

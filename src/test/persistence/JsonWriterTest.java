@@ -78,8 +78,8 @@ public class JsonWriterTest extends JsonTest{
             assertEquals("ID2", acc.getId());
             List<Show> shows = acc.getShows(); 
             assertEquals(2, shows.size());
-            checkShow("The Conjuring", "Horror", 2013, "United States", false, 0, shows.get(0));
-            checkShow("The First Frost", "Romance", 2025, "China", true, 10, shows.get(1));    
+            checkShow("The Conjuring", "Horror", 2013, "United States", "Unwatched", 0, shows.get(0));
+            checkShow("The First Frost", "Romance", 2025, "China", "Watched", 10, shows.get(1));    
         } catch (IOException e) {
             fail("IOException caught");
         } catch (RatingException e) {
