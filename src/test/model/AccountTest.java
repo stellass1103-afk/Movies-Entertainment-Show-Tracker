@@ -83,6 +83,25 @@ public class AccountTest extends JsonTest{
         assertEquals(l1, a1.getShows());
     }
 
+    @Test 
+    void testRemoveShowNotInCollection() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(s3);
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+
+    @Test
+    void testRemoveShowInCollection() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show("2", "Comedy", 2020, "Japan"));
+        l1.add(s1);
+        assertEquals(l1, a1.getShows());
+    }
+
     @Test
     void testToJsonEmptyAccount() {
         JSONObject json = a1.toJson();

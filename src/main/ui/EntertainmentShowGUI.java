@@ -5,11 +5,15 @@ import javax.swing.*;
 import exceptions.RatingException;
 
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
 import model.Account;
+import model.Event;
+import model.EventLog;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
@@ -36,6 +40,8 @@ public class EntertainmentShowGUI extends JFrame {
 
         setBackgroundColour();
         placeLogIn();
+
+        closeApplication();
         
         setVisible(true);
     }
@@ -116,6 +122,9 @@ public class EntertainmentShowGUI extends JFrame {
         } catch (FileNotFoundException e) {
             System.out.println("Error occured. Unable to save account data.");
         }
+
+        EventLog.getInstance().logEvent(new Event("Saved data to " + currentAccount.getId()));
+
     }
     
     // EFFECTS: load account data from file
@@ -129,6 +138,24 @@ public class EntertainmentShowGUI extends JFrame {
             } 
         } catch (IOException e) {
             System.out.println("Unable to read from file: ./data/" + currentAccount.getId() + ".json");
+        }
+
+        EventLog.getInstance().logEvent(new Event("Loaded data from " + currentAccount.getId()));
+    }
+
+    public void closeApplication() {
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLog();
+                System.exit(0);
+            }
+        });
+    }
+
+    public void printEventLog() {
+        for (Event e : EventLog.getInstance()) {
+            System.out.println(e);      
         }
     }
 }

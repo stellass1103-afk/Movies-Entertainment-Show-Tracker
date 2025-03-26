@@ -42,6 +42,16 @@ public class Account implements Writable {
         if (!shows.contains(show)) {
             shows.add(show);
         }
+
+        EventLog.getInstance().logEvent(new Event("Added: " + show.getName()));
+    }
+
+    public void removeAShow(Show show) {
+        if (shows.contains(show)) {
+            shows.remove(show);
+        }
+
+        EventLog.getInstance().logEvent(new Event("Removed: " + show.getName()));
     }
 
     // EFFECTS: converts Account object to JSON object

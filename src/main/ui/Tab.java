@@ -1,8 +1,12 @@
 package ui;
 
 import java.awt.*;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 import javax.swing.*;
+
+import model.EventLog;
 
 public abstract class Tab extends JFrame {
     protected static final int WIDTH = 800;
@@ -22,6 +26,8 @@ public abstract class Tab extends JFrame {
         setBackground();
 
         this.controller = controller;
+
+        closeApplication();
     }
 
     // EFFECTS: set up background image
@@ -45,5 +51,21 @@ public abstract class Tab extends JFrame {
     // EFFECTS: returns tab controller
     public EntertainmentShowGUI getController() {
         return this.controller;
+    }
+
+    public void closeApplication() {
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLog();
+                System.exit(0);
+            }
+        });
+    }
+
+    public void printEventLog() {
+        for (model.Event e : EventLog.getInstance()) {
+            System.out.println(e);      
+        }
     }
 }

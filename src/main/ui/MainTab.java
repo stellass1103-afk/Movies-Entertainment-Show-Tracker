@@ -48,13 +48,14 @@ public class MainTab extends Tab {
         buttonPanel.setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
 
         JButton b1 = createAddShowButton();
-        JButton b2 = createViewShowsButton();
-        JButton b3 = createSaveButton();
-        JButton b4 = createLoadButton();
-        JButton b5 = createLogOutButton();
+        JButton b2 = createRemoveShowButton();
+        JButton b3 = createViewShowsButton();
+        JButton b4 = createSaveButton();
+        JButton b5 = createLoadButton();
+        JButton b6 = createLogOutButton();
 
         List<JButton> buttons = new ArrayList<>();
-        Collections.addAll(buttons, b1, b2, b3, b4, b5);
+        Collections.addAll(buttons, b1, b2, b3, b4, b5, b6);
 
         for (JButton b : buttons) {
             buttonPanel.add(b);
@@ -69,6 +70,16 @@ public class MainTab extends Tab {
         JButton button = createButton("Add a new show");
         button.addActionListener(e -> {
             new AddShowTab(controller);
+            setVisible(false);
+        });
+        return button;
+    }
+
+    // EFFECTS: creates button that loads new remove show tab
+    public JButton createRemoveShowButton() {
+        JButton button = createButton("Remove a show");
+        button.addActionListener(e -> {
+            new RemoveShowTab(controller);
             setVisible(false);
         });
         return button;
