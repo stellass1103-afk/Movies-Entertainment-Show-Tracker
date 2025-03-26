@@ -34,3 +34,23 @@ log in the select "View your show collection" button
 - You can locate my visual component by the logo on the log in screen and main menu background
 - You can save the state of my application by log in and select "Save account data" button
 - You can reload the state of my application by log in and select "Load account data" button
+
+### Phase 4: Task 2
+Wed Mar 26 15:54:36 PDT 2025
+Added: The First Frost
+Wed Mar 26 15:55:06 PDT 2025
+Added: When The Phone Rings
+Wed Mar 26 15:55:23 PDT 2025
+Removed: The First Frost
+Wed Mar 26 15:55:49 PDT 2025
+Added: The First Frost
+Wed Mar 26 15:56:14 PDT 2025
+Added: City of Romance
+Wed Mar 26 15:56:39 PDT 2025
+Added: Perfect Match
+Wed Mar 26 15:57:16 PDT 2025
+Added: Melo Movie
+Wed Mar 26 15:57:40 PDT 2025
+Added: Study Group
+Wed Mar 26 15:57:52 PDT 2025
+Saved data to svo11
