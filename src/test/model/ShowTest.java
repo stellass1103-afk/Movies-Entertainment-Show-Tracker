@@ -2,7 +2,6 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import org.json.JSONObject;
@@ -48,6 +47,14 @@ public class ShowTest {
         assertEquals("Unwatched", testShow.getWatchStatus());
         testShow.markAsWatched();
         assertEquals("Watched", testShow.getWatchStatus());
+    }
+
+    @Test
+    void testEquals() {
+        Show nullShow = new Show(null, null, 0, null);
+        assertFalse(nullShow.equals(testShow));
+        assertFalse(testShow.equals(null));
+        assertFalse(testShow.equals(new Account("1")));
     }
 
     @Test

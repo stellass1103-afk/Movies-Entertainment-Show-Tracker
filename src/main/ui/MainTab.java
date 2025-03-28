@@ -2,10 +2,13 @@ package ui;
 
 import javax.swing.*;
 
+import model.Account;
+
 import java.awt.*;
 import java.util.*;
 import java.util.List;
 
+// Display application's function options
 public class MainTab extends Tab {
     private static final int PANEL_WIDTH = 400;
     private static final int PANEL_HEIGHT = 300;
@@ -99,7 +102,7 @@ public class MainTab extends Tab {
     public JButton createSaveButton() {
         JButton button = createButton("Save account data");
         button.addActionListener(e -> {
-            getController().saveAccount();
+            getController().getCurrentAccount().saveAccount();
         });
         return button;
     }
@@ -108,7 +111,8 @@ public class MainTab extends Tab {
     public JButton createLoadButton() {
         JButton button = createButton("Load account data");
         button.addActionListener(e -> {
-            getController().loadAccount();
+            Account loaded = getController().getCurrentAccount().loadAccount();
+            getController().setCurrentAccount(loaded);
         });
         return button;
     }

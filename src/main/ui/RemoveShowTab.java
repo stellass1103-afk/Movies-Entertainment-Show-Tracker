@@ -9,6 +9,7 @@ import javax.swing.border.EmptyBorder;
 
 import model.Show;
 
+// Tab that takes in show information and remove from current Account
 public class RemoveShowTab extends Tab {
     private static final int LABEL_TEXT_SIZE = 20;
     private static final int BOX_HEIGHT = 30;

@@ -13,6 +13,7 @@ import javax.swing.border.EmptyBorder;
 import exceptions.RatingException;
 import model.Show;
 
+// Tab that takes in new show information and add into current Account
 public class AddShowTab extends Tab {
     private static final int SLIDER_MIN = 0;
     private static final int SLIDER_MAX = 20;
@@ -150,7 +151,6 @@ public class AddShowTab extends Tab {
         
         return countryPanel;
     }
-    
     
     // EFFECTS: create show status panel
     public JPanel createStatusPanel() {

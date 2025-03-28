@@ -3,6 +3,7 @@ package model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,7 +23,7 @@ public class AccountTest extends JsonTest{
     private Show s1;
     private Show s2;
     private Show s3;
-
+    
     @BeforeEach
     void runBefore() {
         a1 = new Account("A");
@@ -33,7 +34,7 @@ public class AccountTest extends JsonTest{
         s2 = new Show("2", "Comedy", 2020, "Japan");
         s3 = new Show("3", "Comedy", 2014, "Korea");
     }
-
+    
     @Test
     void testConstructor() {
         assertEquals("A", a1.getId());
@@ -41,7 +42,7 @@ public class AccountTest extends JsonTest{
         assertEquals(l1, a1.getShows());
         assertEquals(l2, a2.getShows());
     }
-
+    
     @Test
     void testGetShows() {
         a1.addAShow(s1);
@@ -52,7 +53,7 @@ public class AccountTest extends JsonTest{
         l1.add(s3);
         assertEquals(l1, a1.getShows());
     }
-
+    
     @Test
     void testNumShows() {
         assertEquals(0, a1.numShows());
@@ -63,7 +64,7 @@ public class AccountTest extends JsonTest{
         assertEquals(2, a1.numShows());
         assertEquals(1, a2.numShows());
     }
-
+    
     @Test
     void testAddAShowNotInCollection() {
         a1.addAShow(s1);
@@ -72,7 +73,7 @@ public class AccountTest extends JsonTest{
         l1.add(s2);
         assertEquals(l1, a1.getShows());
     }
-
+    
     @Test
     void testAddAShowAlreadyInCollection() {
         a1.addAShow(s1);
@@ -82,7 +83,7 @@ public class AccountTest extends JsonTest{
         l1.add(s2);
         assertEquals(l1, a1.getShows());
     }
-
+    
     @Test 
     void testRemoveShowNotInCollection() {
         a1.addAShow(s1);
@@ -92,7 +93,7 @@ public class AccountTest extends JsonTest{
         l1.add(s2);
         assertEquals(l1, a1.getShows());
     }
-
+    
     @Test
     void testRemoveShowInCollection() {
         a1.addAShow(s1);
@@ -101,16 +102,150 @@ public class AccountTest extends JsonTest{
         l1.add(s1);
         assertEquals(l1, a1.getShows());
     }
-
+    
+    @Test 
+    void testRemoveShowSameNameOnly() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show("2", "Horror", 2021, "United States"));
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+    
+    @Test
+    void testRemoveShowNoName() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show(null, "Comedy", 2020, "Japan"));
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+    
+    @Test
+    void testRemoveShowNoGenre() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show("2", null, 2020, "Japan"));
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+    
+    @Test
+    void testRemoveShowDifferentName() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show("A", "Comedy", 2020, "Japan"));
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+    
+    @Test
+    void testRemoveShowDifferentGenre() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show("2", "Romance", 2020, "Japan"));
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+    
+    @Test
+    void testRemoveShowDifferentYear() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show("2", "Comedy", 2012, "Japan"));
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+    
+    @Test
+    void testRemoveShowDifferentCountry() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show("2", "Comedy", 2020, "China"));
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+    
+    @Test
+    void testRemoveShowNoCountry() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.removeAShow(new Show("2", "Comedy", 2020, null));
+        l1.add(s1);
+        l1.add(s2);
+        assertEquals(l1, a1.getShows());
+    }
+    
+    @Test
+    void testFilterShowNoMatched() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
+        
+        List<Show> filtered = a1.filterShow("Comedy", "2014", "Japan", "All");
+        
+        assertEquals(l1, filtered);
+    }
+    
+    @Test
+    void testFilterShowOneMatched() {
+        s1.markAsWatched();
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
+        
+        List<Show> filtered = a1.filterShow("All", "All", "All", "Watched");
+        
+        l1.add(s1);
+        
+        assertEquals(l1, filtered);
+    }
+    
+    @Test
+    void testFilterShowAllMatched() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
+        
+        List<Show> filtered = a1.filterShow("All", "All", "All", "All");
+        
+        l1.add(s1);
+        l1.add(s2);
+        l1.add(s3);
+        
+        assertEquals(l1, filtered);
+    }
+    
+    @Test
+    void testFilterShowMatched() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
+        
+        List<Show> filtered = a1.filterShow("Comedy", "All", "All", "All");
+        
+        l1.add(s2);
+        l1.add(s3);
+        
+        assertEquals(l1, filtered);
+    }
+    
     @Test
     void testToJsonEmptyAccount() {
         JSONObject json = a1.toJson();
         assertEquals("A", json.get("id"));
         JSONArray testArray = json.getJSONArray("shows");
         assertEquals(0, testArray.length());
-      
+        
     }
-
+    
     @Test
     void testToJsonGeneralAccount() {
         a1.addAShow(s1);
@@ -121,12 +256,12 @@ public class AccountTest extends JsonTest{
             fail("RatingException should not be caught");
         }
         a1.addAShow(s2);
-
+        
         JSONObject json = a1.toJson();
         assertEquals("A", json.get("id"));
         JSONArray testArray = json.getJSONArray("shows");
         assertEquals(2, testArray.length());
-
+        
         JSONObject j1 = testArray.getJSONObject(0);
         assertEquals("1", j1.get("name"));
         assertEquals("Horror", j1.get("genre"));
@@ -134,7 +269,7 @@ public class AccountTest extends JsonTest{
         assertEquals("Korea", j1.get("country"));
         assertEquals("Unwatched", j1.get("watchStatus"));
         assertEquals(0.0, j1.get("rating"));
-
+        
         JSONObject j2 = testArray.getJSONObject(1);
         assertEquals("2", j2.get("name"));
         assertEquals("Comedy", j2.get("genre"));
@@ -142,5 +277,26 @@ public class AccountTest extends JsonTest{
         assertEquals("Japan", j2.get("country"));
         assertEquals("Watched", j2.get("watchStatus"));
         assertEquals(4.5, j2.get("rating"));
+    }
+    
+    @Test
+    void testLoadEmptyAccount() {
+        a1.saveAccount();
+        Account loaded = a1.loadAccount();
+        assertEquals(a1.getId(), loaded.getId());
+        assertEquals(a1.getShows(), loaded.getShows());
+    }
+    
+    @Test
+    void testLoadAccount() {
+        a1.addAShow(s1);
+        a1.addAShow(s2);
+        a1.addAShow(s3);
+        
+        a1.saveAccount();
+        Account loaded = a1.loadAccount();
+        
+        assertEquals(a1.getId(), loaded.getId());
+        assertEquals(a1.getShows(), loaded.getShows());
     }
 }

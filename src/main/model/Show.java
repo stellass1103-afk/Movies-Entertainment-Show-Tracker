@@ -17,11 +17,11 @@ public class Show implements Writable {
     private String country;
     private String watchStatus;
     private double rating;
-    
+
     // REQUIRES: year has to be a valid year
-    // EFFECTS: instantiates a show with given name, genre, 
-    //          year released, country, unwatched
-    //          and no ratings
+    // EFFECTS: instantiates a show with given name, genre,
+    // year released, country, unwatched
+    // and no ratings
     public Show(String name, String genre, int year, String country) {
         this.name = name;
         this.genre = genre;
@@ -30,43 +30,43 @@ public class Show implements Writable {
         this.watchStatus = "Unwatched";
         this.rating = 0;
     }
-    
+
     // EFFECTS: returns the show's name
     public String getName() {
         return this.name;
     }
-    
-    // EFFECTS: returns the show's genre  
+
+    // EFFECTS: returns the show's genre
     public String getGenre() {
         return this.genre;
     }
-    
+
     // EFFECTS: returns the show's year released
     public int getYear() {
         return this.year;
     }
-    
+
     // EFFECTS: returns the show's country of origin
     public String getCountry() {
         return this.country;
     }
-    
+
     // EFFECTS: returns the show's watch status
     public String getWatchStatus() {
         return watchStatus;
     }
-    
+
     // EFFECTS: returns the user rating of the show
     public double getRating() {
         return this.rating;
     }
-    
+
     // MODIFIES: this
     // EFFECTS: sets the show watch status to be true
     public void markAsWatched() {
         this.watchStatus = "Watched";
     }
-    
+
     // MODIFIES: this
     // EFFECTS: sets the show watch status to be false
     public void markAsUnwatched() {
@@ -75,20 +75,20 @@ public class Show implements Writable {
 
     // MODIFIES: this
     // EFFECTS: rate the show that has been watched
-    public void rate(double rating) throws RateUnwatchedShowException, NegativeRatingException, 
-                                           OverLimitRatingException {
+    public void rate(double rating) throws RateUnwatchedShowException, NegativeRatingException,
+            OverLimitRatingException {
         if (getWatchStatus().equals("Watched")) {
             if (rating < 0) {
                 throw new NegativeRatingException();
             }
-            
+
             if (rating > 10) {
                 throw new OverLimitRatingException();
             }
-            
+
             this.rating = rating;
         }
-        
+
         if (getWatchStatus().equals("Unwatched")) {
             throw new RateUnwatchedShowException();
         }
@@ -106,7 +106,6 @@ public class Show implements Writable {
         json.put("rating", rating);
         return json;
     }
-    //
 
     @Override
     public int hashCode() {

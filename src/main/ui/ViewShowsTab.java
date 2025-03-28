@@ -10,6 +10,7 @@ import javax.swing.table.*;
 
 import model.Show;
 
+// Display the list of shows from current account
 public class ViewShowsTab extends Tab {
     private JTable table;
     private DefaultTableModel model;
@@ -86,25 +87,14 @@ public class ViewShowsTab extends Tab {
     
     // EFFECTS: returns a list of shows filtered by selected options
     public List<Show> filterShow() {
-        String selectedGenre = genreFilter.getSelectedItem().toString();
-        String selectedYear = yearFilter.getSelectedItem().toString();
-        String selectedCountry = countryFilter.getSelectedItem().toString();
-        String selectedStatus = statusFilter.getSelectedItem().toString();
+        String genre = genreFilter.getSelectedItem().toString();
+        String year = yearFilter.getSelectedItem().toString();
+        String country = countryFilter.getSelectedItem().toString();
+        String status = statusFilter.getSelectedItem().toString();
         
-        List<Show> filteredShow = new ArrayList<>();
-        
-        for (Show s : currentList) {
-            boolean matchedGenre = selectedGenre.equals("All") || selectedGenre.equals(s.getGenre());
-            boolean matchedCountry = selectedCountry.equals("All") || selectedCountry.equals(s.getCountry());
-            boolean matchedYear = selectedYear.equals("All") || selectedYear.equals(String.valueOf(s.getYear()));
-            boolean matchedStatus = selectedStatus.equals("All") || selectedStatus.equals(s.getWatchStatus());
-            
-            if (matchedGenre && matchedCountry && matchedYear && matchedStatus) {
-                filteredShow.add(s);
-            }
-        }
-        
-        return filteredShow;
+        List<Show> filtered = getController().getCurrentAccount().filterShow(genre, year, country, status);
+
+        return filtered;
     }
     
     // EFFECTS: display shows in show collection on table

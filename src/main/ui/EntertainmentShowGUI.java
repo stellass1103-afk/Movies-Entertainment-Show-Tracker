@@ -2,21 +2,19 @@ package ui;
 
 import javax.swing.*;
 
-import exceptions.RatingException;
+import org.w3c.dom.events.MouseEvent;
+
+import exceptions.LogException;
 
 import java.awt.*;
+import java.awt.event.MouseAdapter;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-
 import model.Account;
 import model.Event;
 import model.EventLog;
-import persistence.JsonReader;
-import persistence.JsonWriter;
 
+// Start application console with log in menu
 public class EntertainmentShowGUI extends JFrame {
     private static final String GREETINGS = "Please enter your user ID:";
     
@@ -27,8 +25,6 @@ public class EntertainmentShowGUI extends JFrame {
     private static int BOTTOM = SwingConstants.BOTTOM;
     
     private Account currentAccount;
-    private JsonWriter writer;
-    private JsonReader reader;
     
     // MODIFIES: this
     // EFFECTS: creates EntertainmentShowGUI with logo and text field for user id
@@ -37,22 +33,21 @@ public class EntertainmentShowGUI extends JFrame {
         super();
         setSize(WIDTH, HEIGHT);
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-
+        
         setBackgroundColour();
         placeLogIn();
-
         closeApplication();
         
         setVisible(true);
     }
-
+    
     // EFFECTS: set up background colour
     public void setBackgroundColour() {
         JPanel panel = new JPanel();
         panel.setBackground(Color.decode("#FFEDF7"));
         setContentPane(panel);
     }
-
+    
     // EFFECTS: place logo, greetings text, text field and button on the console
     private void placeLogIn() {
         setLayout(new GridBagLayout());
@@ -69,7 +64,7 @@ public class EntertainmentShowGUI extends JFrame {
         panel.add(new JLabel(new ImageIcon("./data/logo.png")));
         panel.add(createGreetingLabel());
         panel.add(createLogInPanel());
-
+        
         add(panel, gbc);
     }
     
@@ -111,38 +106,13 @@ public class EntertainmentShowGUI extends JFrame {
         return this.currentAccount;
     }
     
-    // EFFECTS: save account data to file
-    public void saveAccount() {
-        try {
-            File file = new File("./data/" + currentAccount.getId() + ".json");
-            writer = new JsonWriter(file);
-            writer.open();
-            writer.write(currentAccount);
-            writer.close();
-        } catch (FileNotFoundException e) {
-            System.out.println("Error occured. Unable to save account data.");
-        }
-
-        EventLog.getInstance().logEvent(new Event("Saved data to " + currentAccount.getId()));
-
+    // MODIFIES: this
+    // EFFECTS: set the given account to be current account
+    public void setCurrentAccount(Account acc) {
+        this.currentAccount = acc;
     }
     
-    // EFFECTS: load account data from file
-    public void loadAccount() {
-        try {
-            reader = new JsonReader("./data/" + currentAccount.getId() + ".json");
-            try {
-                currentAccount = reader.read();
-            } catch (RatingException e) {
-                System.out.println("Invalid rating. Please try again.");
-            } 
-        } catch (IOException e) {
-            System.out.println("Unable to read from file: ./data/" + currentAccount.getId() + ".json");
-        }
-
-        EventLog.getInstance().logEvent(new Event("Loaded data from " + currentAccount.getId()));
-    }
-
+    // EFFECTS: print EventLog when the window is closed
     public void closeApplication() {
         addWindowListener(new WindowAdapter() {
             @Override
@@ -153,9 +123,10 @@ public class EntertainmentShowGUI extends JFrame {
         });
     }
 
-    public void printEventLog() {
-        for (Event e : EventLog.getInstance()) {
-            System.out.println(e);      
+    // EFFECTS: prints all event in the EventLog
+    private void printEventLog() {
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event);
         }
     }
 }
