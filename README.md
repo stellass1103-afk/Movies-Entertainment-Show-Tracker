@@ -62,3 +62,11 @@ Removed: Burried Hearts
 Filter applied
 - Fri Mar 28 14:54:45 PDT 2025
 Data saved
+
+### Phase 4: Task 3
+- If I have more time, I would like to make the genre, year, and country field for my show class to be 
+limited to certain values. The current application still only takes in certain strings for those field but
+it is depending on options of the JComboBox in the GUI. 
+- I would also want to refactor the program to capture the common between normal tabs and the login tab as how
+other tabs extend the abstract `Tab` class. Since the log in tab contains the controller, I did not extend it to 
+`Tab` class

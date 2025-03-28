@@ -120,30 +120,16 @@ public class Show implements Writable {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj)
+        if (this == obj) {
             return true;
-        if (obj == null)
+        }
+        if (!(obj instanceof Show)) {
             return false;
-        if (getClass() != obj.getClass())
-            return false;
+        }
         Show other = (Show) obj;
-        if (name == null) {
-            if (other.name != null)
-                return false;
-        } else if (!name.equals(other.name))
-            return false;
-        if (genre == null) {
-            if (other.genre != null)
-                return false;
-        } else if (!genre.equals(other.genre))
-            return false;
-        if (year != other.year)
-            return false;
-        if (country == null) {
-            if (other.country != null)
-                return false;
-        } else if (!country.equals(other.country))
-            return false;
-        return true;
+        return year == other.year 
+            && java.util.Objects.equals(name, other.name) 
+            && java.util.Objects.equals(genre, other.genre) 
+            && java.util.Objects.equals(country, other.country);
     }
 }
