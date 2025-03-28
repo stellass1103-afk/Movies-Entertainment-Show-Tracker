@@ -10,7 +10,7 @@ import javax.swing.table.*;
 
 import model.Show;
 
-// Display the list of shows from current account
+// Tab that displays the list of shows from current account
 public class ViewShowsTab extends Tab {
     private JTable table;
     private DefaultTableModel model;

@@ -12,6 +12,7 @@ import exceptions.RatingException;
 import model.Account;
 import model.Show;
 
+// Unit tests for JsonReader class
 // Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonReaderTest extends JsonTest {
 

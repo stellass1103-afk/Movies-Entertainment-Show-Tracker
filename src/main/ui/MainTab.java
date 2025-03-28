@@ -8,7 +8,7 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
-// Display application's function options
+// Tab that displays application's function options
 public class MainTab extends Tab {
     private static final int PANEL_WIDTH = 400;
     private static final int PANEL_HEIGHT = 300;

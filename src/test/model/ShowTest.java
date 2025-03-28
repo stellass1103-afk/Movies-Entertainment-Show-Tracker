@@ -12,6 +12,7 @@ import exceptions.NegativeRatingException;
 import exceptions.OverLimitRatingException;
 import exceptions.RateUnwatchedShowException;
 
+// Unit tests for Show class
 public class ShowTest {
     private static final String NAME = "The Conjuring";
     private static final String GENRE = "Horror";

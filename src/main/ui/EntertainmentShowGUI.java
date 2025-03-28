@@ -14,7 +14,7 @@ import model.Account;
 import model.Event;
 import model.EventLog;
 
-// Start application console with log in menu
+// Entertainment show application console with log in menu
 public class EntertainmentShowGUI extends JFrame {
     private static final String GREETINGS = "Please enter your user ID:";
     

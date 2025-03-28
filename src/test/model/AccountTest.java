@@ -3,7 +3,6 @@ package model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import exceptions.RatingException;
 import persistence.JsonTest;
 
+// Unit tests for Account class
 public class AccountTest extends JsonTest{
     private Account a1;
     private Account a2;

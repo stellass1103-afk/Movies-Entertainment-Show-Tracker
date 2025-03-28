@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import model.Show;
 
+// Check save and loaded show
 // Citation: https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonTest {
     protected void checkShow(String name, String genre, int year, String country, 
