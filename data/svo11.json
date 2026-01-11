@@ -1,0 +1,45 @@
+{
+    "shows": [
+        {
+            "country": "South Korea",
+            "year": 2024,
+            "watchStatus": "Watched",
+            "name": "When The Phone Rings",
+            "genre": "Romance",
+            "rating": 9.5
+        },
+        {
+            "country": "China",
+            "year": 2025,
+            "watchStatus": "Watched",
+            "name": "The First Frost",
+            "genre": "Romance",
+            "rating": 10
+        },
+        {
+            "country": "China",
+            "year": 2025,
+            "watchStatus": "Watched",
+            "name": "City of Romance",
+            "genre": "Romance",
+            "rating": 8
+        },
+        {
+            "country": "South Korea",
+            "year": 2025,
+            "watchStatus": "Watched",
+            "name": "Melo Movie",
+            "genre": "Romance",
+            "rating": 8
+        },
+        {
+            "country": "South Korea",
+            "year": 2025,
+            "watchStatus": "Unwatched",
+            "name": "Study Group",
+            "genre": "Action",
+            "rating": 0
+        }
+    ],
+    "id": "svo11"
+}

@@ -1,0 +1,29 @@
+{
+    "shows": [
+        {
+            "country": "Korea",
+            "watchStatus": "Unwatched",
+            "year": 2020,
+            "genre": "Horror",
+            "rating": 0,
+            "name": "1"
+        },
+        {
+            "country": "Japan",
+            "watchStatus": "Unwatched",
+            "year": 2020,
+            "genre": "Comedy",
+            "rating": 0,
+            "name": "2"
+        },
+        {
+            "country": "Korea",
+            "watchStatus": "Unwatched",
+            "year": 2014,
+            "genre": "Comedy",
+            "rating": 0,
+            "name": "3"
+        }
+    ],
+    "id": "A"
+}
